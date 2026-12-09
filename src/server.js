@@ -7,6 +7,7 @@ import authRoutes from "./routes/auth.routes.js";
 
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientDist = path.join(__dirname, "../client/dist");
 
 app.use(express.json());
 app.use(session({
@@ -22,10 +23,13 @@ app.use(session({
   }
 }));
 
-app.use(express.static(path.join(__dirname, "../public")));
 app.use("/auth", authRoutes);
-
 app.get("/health", (_req, res) => res.json({ ok: true }));
+
+if (process.env.NODE_ENV === "production") {
+  app.use(express.static(clientDist));
+  app.get("*", (_req, res) => res.sendFile(path.join(clientDist, "index.html")));
+}
 
 app.use((error, _req, res, _next) => {
   console.error(error);
@@ -33,5 +37,5 @@ app.use((error, _req, res, _next) => {
 });
 
 app.listen(env.port, () => {
-  console.log(`Server running at http://localhost:${env.port}`);
+  console.log(`API server running at http://localhost:${env.port}`);
 });
