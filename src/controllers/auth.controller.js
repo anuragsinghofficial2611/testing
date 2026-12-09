@@ -53,7 +53,11 @@ export async function handleXCallback(req, res, next) {
       user: profile.data
     };
 
-    res.redirect("/?connected=1");
+    res.redirect(
+      process.env.NODE_ENV === "production"
+        ? "/?connected=1"
+        : "http://localhost:5173/?connected=1"
+    );
   } catch (error) {
     next(error);
   }
