@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X OAuth Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="panel">
+      <p class="eyebrow">OAUTH 2.0 · AUTHORIZATION CODE + PKCE</p>
+      <h1>Connect your X account</h1>
+      <p class="muted">Authorize this application to publish posts on your behalf.</p>
+
+      <div id="connection" class="connection">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">Checking connection…</span>
+      </div>
+
+      <div class="actions">
+        <a class="button primary" href="/auth/x">Connect with X</a>
+        <button id="disconnect" class="button secondary" type="button">Disconnect</button>
+      </div>
+
+      <div class="divider"></div>
+      <h2>Publish a post</h2>
+      <form id="post-form">
+        <label for="post-text">Post text</label>
+        <textarea id="post-text" maxlength="280" rows="5" placeholder="What is happening?"></textarea>
+        <div class="form-footer">
+          <span id="counter" class="muted">0 / 280</span>
+          <button id="publish" class="button primary" type="submit">Publish post</button>
+        </div>
+      </form>
+      <p id="message" role="status" class="message"></p>
+    </section>
+    <p class="footnote">Demo application. Keep your client credentials and session secret private.</p>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
