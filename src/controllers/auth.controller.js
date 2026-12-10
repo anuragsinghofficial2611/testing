@@ -12,6 +12,8 @@ import {
 } from "../utils/oauth.js";
 
 export function startXAuth(req, res) {
+  //development mode content only
+  console.log('request recieved on backend to start x oauth')
   const codeVerifier = createCodeVerifier();
   const state = createState();
 
@@ -22,13 +24,22 @@ export function startXAuth(req, res) {
   };
 
   const codeChallenge = createCodeChallenge(codeVerifier);
-  res.redirect(getAuthorizationUrl({ state, codeChallenge }));
+  const url = getAuthorizationUrl({ state, codeChallenge });
+  console.log('respones sent with auth url');
+  res.json({authUrl: url});
 }
 
 export async function handleXCallback(req, res, next) {
   try {
+    //for development mode only 
+    console.log('request recieved on callback endpoint');
+
     const { code, state, error } = req.query;
     const pending = req.session.oauth;
+
+    //only for testing in development mode 
+    console.log('callback came and being handled');
+    console.log("these are the informations :  ",code,state);
 
     if (error) return res.status(400).send(`X authorization failed: ${error}`);
     if (!code || !state || !pending || state !== pending.state) {

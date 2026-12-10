@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Loader2, AlertCircle, ShieldCheck, Lock, KeyRound, ArrowRight } from 'lucide-react';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
-const CONNECT_URL = `${API_URL}/api/x/connect`;
+const CONNECT_URL = `${API_URL}/auth/x`;
 
 // Lucide has no brand icons, so the X logo is an inline SVG.
 const XLogo = ({ size = 20 }) => (
@@ -49,15 +49,15 @@ export default function XConnect() {
     setError('');
 
     try {
-      // credentials: 'include' is required so the browser stores and sends
-      // the session cookie that holds the OAuth state and code verifier.
+      console.log('came inside')
       const res = await fetch(CONNECT_URL, {
         method: 'GET',
         credentials: 'include',
         headers: { Accept: 'application/json' },
       });
-
+      console.log('request sent');
       const data = await res.json().catch(() => ({}));
+      console.log(data);
 
       if (!res.ok) {
         throw new Error(data.error || data.message || `Request failed (${res.status})`);
@@ -68,6 +68,7 @@ export default function XConnect() {
 
       // Leave loading = true: the page is navigating away to X.
       window.location.href = data.authUrl;
+      console.log('auth url window location recieved href');
     } catch (err) {
       setError(
         err instanceof TypeError

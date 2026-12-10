@@ -4,12 +4,20 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { env } from "./config/env.js";
 import authRoutes from "./routes/auth.routes.js";
+import cors from 'cors';
+
 
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientDist = path.join(__dirname, "../client/dist");
 
 app.use(express.json());
+
+app.use(cors({
+    origin: "http://localhost:3000",
+    credentials: true
+}));
+
 app.use(session({
   name: "x_oauth.sid",
   secret: env.sessionSecret,
@@ -39,3 +47,4 @@ app.use((error, _req, res, _next) => {
 app.listen(env.port, () => {
   console.log(`API server running at http://localhost:${env.port}`);
 });
+
