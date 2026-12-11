@@ -1,27 +1,25 @@
 {
-  "name": "x-oauth-demo",
+  "name": "postx",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"nodemon src/server.js\" \"vite --config client/vite.config.js\"",
-    "build": "vite build --config client/vite.config.js",
+    "dev": "concurrently -n API,WEB -c white,gray \"nodemon src/server.js\" \"npm --prefix my-app run dev\"",
+    "dev:api": "nodemon src/server.js",
+    "dev:web": "npm --prefix my-app run dev",
+    "build": "npm --prefix my-app run build",
     "start": "node src/server.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "express-session": "^1.18.1",
-    "framer-motion": "^15.0.2",
-    "lucide-react": "^1.89.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "express": "^4.21.2"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
-    "nodemon": "^3.1.9",
-    "vite": "^6.0.7"
+    "nodemon": "^3.1.9"
   }
 }

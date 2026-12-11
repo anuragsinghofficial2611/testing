@@ -1,91 +1,109 @@
-# X OAuth 2.0 + React Demo
+# PostX
 
-A full-stack example of X OAuth 2.0 Authorization Code Flow with PKCE. The frontend is React + Vite; the backend is Express. OAuth tokens remain on the server in the session.
+AI-assisted publishing studio for X (Twitter), built with Next.js, Express, and SQLite.
 
-## Requirements
+PostX separates **application authentication** (email/password, Google OAuth, GitHub OAuth) from **X publishing authorization** (OAuth 2.0 with PKCE), keeping each user's X tokens isolated on the server.
 
-- Node.js 20+
-- An X Developer App configured for OAuth 2.0 user authentication
+## Technologies
 
-## Setup
+- **Frontend (`my-app/`)**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Lucide icons
+- **Backend (`src/`)**: Node.js 22, Express 4, SQLite (`better-sqlite3`), `bcryptjs`, `cookie-parser`, `cors`
+- **Integrations**: Google OAuth 2.0, GitHub OAuth 2.0, X API v2 (OAuth 2.0 PKCE + `/2/tweets`), Gemini / OpenAI REST APIs
 
-1. Install dependencies from the repository root:
+## Installation
+
+1. Install backend and frontend dependencies:
 
    ```bash
    npm install
+   npm --prefix my-app install
    ```
 
-2. Copy `.env.example` to `.env` and fill in your X app credentials.
+2. Configure environment variables:
+   - Copy `.env.example` to `.env` in the project root (or `src/.env`) and fill in your credentials.
+   - Ensure `my-app/.env.local` contains `NEXT_PUBLIC_API_URL=http://localhost:5000`.
 
-3. In the X Developer Portal, configure the callback URL to exactly match `X_CALLBACK_URL`. Enable user authentication and the scopes `tweet.read`, `tweet.write`, `users.read`, and `offline.access`.
+## Environment & OAuth Setup
 
-4. Start both the Express API and React development server:
+### 1. Core Secrets
 
-   ```bash
-   npm run dev
-   ```
+- `SESSION_SECRET`: Long random string used to sign/HMAC session tokens.
+- `FRONTEND_URL`: `http://localhost:3000` in development.
+- `BACKEND_URL`: `http://localhost:5000` in development.
 
-5. Open http://localhost:5173 and connect your X account.
+### 2. Google OAuth Setup
 
-## Production build
+1. Open [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials) and create an **OAuth client ID** (Web application).
+2. Add authorized redirect URI: `http://localhost:5000/auth/google/callback`.
+3. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_CALLBACK_URL` in `.env`.
 
-Build the React frontend:
+### 3. GitHub OAuth Setup
+
+1. Open [GitHub Developer Settings → OAuth Apps](https://github.com/settings/developers) and create a **New OAuth App**.
+2. Set Authorization callback URL to `http://localhost:5000/auth/github/callback`.
+3. Set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `GITHUB_CALLBACK_URL` in `.env`.
+
+### 4. X (Twitter) OAuth 2.0 Setup
+
+1. Open the [X Developer Portal](https://developer.x.com) and enable OAuth 2.0 User Authentication on your App.
+2. Set App permissions to **Read and write** and Type of App to **Web App** (or Native/Public if not using a client secret).
+3. Set Callback URI to `http://localhost:5000/auth/x/callback` (must match `X_CALLBACK_URL` exactly).
+4. Required scopes: `tweet.read`, `tweet.write`, `users.read`, `offline.access`.
+5. Set `X_CLIENT_ID`, `X_CLIENT_SECRET`, and `X_CALLBACK_URL` in `.env`.
+
+### 5. AI Post Generation (Optional)
+
+Add either `GEMINI_API_KEY` or `OPENAI_API_KEY` to `.env` to enable the Studio AI Draft Brief. Manual drafting, previewing, and publishing work regardless of AI keys.
+
+## Running in Development
+
+Run both the Express API (`http://localhost:5000`) and Next.js frontend (`http://localhost:3000`) from the repository root:
+
+```bash
+npm run dev
+```
+
+Or run them separately:
+
+```bash
+npm run dev:api
+npm run dev:web
+```
+
+## Production Build
 
 ```bash
 npm run build
 NODE_ENV=production npm start
+NODE_ENV=production npm --prefix my-app run start
 ```
 
-The Express server serves the built React app from `client/dist` in production. Set `NODE_ENV=production` in your deployment environment and use HTTPS.
+## Key API Endpoints
 
-## Environment variables
+### Application Authentication (`/auth`)
 
-| Variable | Description |
-| --- | --- |
-| `PORT` | Express API port (default: 5000) |
-| `X_CLIENT_ID` | OAuth 2.0 client ID |
-| `X_CLIENT_SECRET` | Client secret for a confidential web app; leave empty for a public client |
-| `X_CALLBACK_URL` | Exact callback URL configured in the X Developer Portal |
-| `SESSION_SECRET` | Long random secret used to sign the session cookie |
+- `GET /auth/providers` — Configured OAuth / AI capabilities
+- `GET /auth/session` — Current application session and connected X summary
+- `GET /auth/me` — Authenticated user profile (`401` if unauthenticated)
+- `POST /auth/register` — Register with `{ name, email, password }`
+- `POST /auth/login` — Sign in with `{ email, password }`
+- `POST /auth/logout` — Revoke session and clear HTTP-only cookie
+- `PATCH /auth/profile` — Update user display name
+- `PATCH /auth/password` — Set or update password
+- `DELETE /auth/account` — Delete account and all associated records
+- `GET /auth/google` & `GET /auth/google/callback` — Google OAuth 2.0 flow
+- `GET /auth/github` & `GET /auth/github/callback` — GitHub OAuth 2.0 flow
 
-## API
+### X Integration & AI (`/auth/x` and `/api/x`)
 
-- `GET /auth/x` — begin authorization
-- `GET /auth/x/callback` — OAuth callback
-- `GET /auth/x/status` — current session connection status
-- `POST /auth/x/post` — publish JSON `{ "text": "..." }`
-- `POST /auth/x/disconnect` — clear the local session's X credentials
+- `GET /auth/x` — Start X OAuth 2.0 PKCE flow (requires app authentication)
+- `GET /auth/x/callback` — X OAuth callback, exchanges code and saves user-scoped tokens
+- `GET /auth/x/status` — Current user's X connection status
+- `POST /auth/x/disconnect` — Disconnect the current user's X account
+- `POST /api/x/ai/generate` — Generate 3 AI post drafts from `{ topic, tone, format, context, includeHashtags }`
+- `POST /auth/x/post` (or `POST /api/x/post`) — Publish `{ text }` to the user's connected X account
+- `GET /api/x/posts` — List the authenticated user's publishing history
+
+### Health
+
 - `GET /health` — API health check
-
-## Project structure
-
-```text
-client/
-  index.html
-  vite.config.js
-  src/
-    App.jsx
-    main.jsx
-    styles.css
-src/
-  config/
-  controllers/
-  routes/
-  services/
-  utils/
-  server.js
-```
-
-## Production notes
-
-This is a learning/demo implementation, not a production multi-user deployment:
-
-- The default `express-session` MemoryStore is not suitable for production. Use a persistent session store such as Redis.
-- Persist tokens securely per application user; never expose tokens to browser JavaScript.
-- Use HTTPS in production and set secure cookies.
-- Add CSRF protection to state-changing application endpoints and rate limiting.
-- Local disconnect clears this demo session only; it does not revoke authorization at X.
-- Confirm the token endpoint authentication method required by your X Developer App client type.
-- Respect X API limits and platform terms.
-
-Never commit your real `.env`, client secret, access token, or refresh token.

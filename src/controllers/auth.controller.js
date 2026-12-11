@@ -1,118 +1,203 @@
+import { env } from "../config/env.js";
+import { getConfiguredAiProvider } from "../services/ai.service.js";
 import {
-  createPost,
-  exchangeCode,
-  getAuthorizationUrl,
-  getXUser,
-  refreshAccessToken
-} from "../services/x.service.js";
+  SESSION_COOKIE_NAME,
+  consumeOAuthState,
+  createOAuthState,
+  deleteUserAccount,
+  findOrCreateOAuthUser,
+  getSessionCookieOptions,
+  loginWithEmail,
+  registerWithEmail,
+  revokeSession,
+  updateUserPassword,
+  updateUserProfile,
+} from "../services/auth.service.js";
 import {
-  createCodeChallenge,
-  createCodeVerifier,
-  createState
-} from "../utils/oauth.js";
+  fetchGithubProfile,
+  fetchGoogleProfile,
+  getGithubAuthUrl,
+  getGoogleAuthUrl,
+  isGithubConfigured,
+  isGoogleConfigured,
+} from "../services/oauth.service.js";
+import { createState, sanitizeRedirectPath } from "../utils/oauth.js";
+import { getSanitizedXAccount } from "./x.controller.js";
 
-export function startXAuth(req, res) {
-  //development mode content only
-  console.log('request recieved on backend to start x oauth')
-  const codeVerifier = createCodeVerifier();
-  const state = createState();
+const OAUTH_PROVIDERS = {
+  google: {
+    label: "Google",
+    getAuthUrl: getGoogleAuthUrl,
+    fetchProfile: fetchGoogleProfile,
+  },
+  github: {
+    label: "GitHub",
+    getAuthUrl: getGithubAuthUrl,
+    fetchProfile: fetchGithubProfile,
+  },
+};
 
-  req.session.oauth = {
-    codeVerifier,
-    state,
-    createdAt: Date.now()
-  };
-
-  const codeChallenge = createCodeChallenge(codeVerifier);
-  const url = getAuthorizationUrl({ state, codeChallenge });
-  console.log('respones sent with auth url');
-  res.json({authUrl: url});
+function redirectLoginError(res, message) {
+  const url = new URL(`${env.frontendUrl}/login`);
+  url.searchParams.set("error", message);
+  return res.redirect(url.toString());
 }
 
-export async function handleXCallback(req, res, next) {
-  try {
-    //for development mode only 
-    console.log('request recieved on callback endpoint');
-
-    const { code, state, error } = req.query;
-    const pending = req.session.oauth;
-
-    //only for testing in development mode 
-    console.log('callback came and being handled');
-    console.log("these are the informations :  ",code,state);
-
-    if (error) return res.status(400).send(`X authorization failed: ${error}`);
-    if (!code || !state || !pending || state !== pending.state) {
-      return res.status(400).send("Invalid or expired OAuth state. Please connect again.");
-    }
-    if (Date.now() - pending.createdAt > 10 * 60 * 1000) {
-      delete req.session.oauth;
-      return res.status(400).send("OAuth request expired. Please connect again.");
-    }
-
-    delete req.session.oauth;
-    const tokens = await exchangeCode({
-      code: String(code),
-      codeVerifier: pending.codeVerifier
-    });
-
-    const profile = await getXUser(tokens.access_token);
-    req.session.xTokens = {
-      accessToken: tokens.access_token,
-      refreshToken: tokens.refresh_token || null,
-      expiresAt: Date.now() + (tokens.expires_in || 7200) * 1000,
-      user: profile.data
-    };
-    //for development mode only 
-    console.log(profile.data);
-    res.redirect(
-      process.env.NODE_ENV === "production"
-        ? "/?connected=1"
-        : "http://localhost:3000/?connected=1"
-    );
-  } catch (error) {
-    next(error);
-  }
+function setSessionCookie(res, session) {
+  res.cookie(
+    SESSION_COOKIE_NAME,
+    session.token,
+    getSessionCookieOptions(session.expiresAt)
+  );
 }
 
-export function getConnectionStatus(req, res) {
-  const connection = req.session.xTokens;
+export function getProviders(_req, res) {
   res.json({
-    connected: Boolean(connection?.accessToken),
-    user: connection?.user || null,
-    expiresAt: connection?.expiresAt || null
+    google: isGoogleConfigured(),
+    github: isGithubConfigured(),
+    ai: Boolean(getConfiguredAiProvider()),
+    x: Boolean(env.xClientId),
   });
 }
 
-export async function publishPost(req, res, next) {
+export function getSession(req, res) {
+  if (!req.user) {
+    return res.json({
+      authenticated: false,
+      user: null,
+      xAccount: null,
+    });
+  }
+
+  return res.json({
+    authenticated: true,
+    user: req.user,
+    xAccount: getSanitizedXAccount(req.user.id),
+  });
+}
+
+export function getMe(req, res) {
+  res.json({
+    user: req.user,
+    xAccount: getSanitizedXAccount(req.user.id),
+  });
+}
+
+export async function register(req, res, next) {
   try {
-    const text = typeof req.body.text === "string" ? req.body.text.trim() : "";
-    if (!text) return res.status(400).json({ error: "Post text is required." });
-    if (text.length > 280) return res.status(400).json({ error: "Post exceeds 280 characters." });
-
-    const tokens = req.session.xTokens;
-    if (!tokens?.accessToken) {
-      return res.status(401).json({ error: "Connect your X account first." });
-    }
-
-    if (tokens.expiresAt && Date.now() >= tokens.expiresAt) {
-      if (!tokens.refreshToken) {
-        return res.status(401).json({ error: "Access token expired. Reconnect your X account." });
-      }
-      const refreshed = await refreshAccessToken(tokens.refreshToken);
-      tokens.accessToken = refreshed.access_token;
-      tokens.refreshToken = refreshed.refresh_token || tokens.refreshToken;
-      tokens.expiresAt = Date.now() + (refreshed.expires_in || 7200) * 1000;
-    }
-
-    const result = await createPost(tokens.accessToken, text);
-    res.status(201).json({ success: true, post: result.data });
+    const { email, password, name } = req.body ?? {};
+    const { user, session } = await registerWithEmail({ email, password, name });
+    setSessionCookie(res, session);
+    res.status(201).json({ user });
   } catch (error) {
     next(error);
   }
 }
 
-export function disconnectX(req, res) {
-  delete req.session.xTokens;
+export async function login(req, res, next) {
+  try {
+    const { email, password } = req.body ?? {};
+    const { user, session } = await loginWithEmail({ email, password });
+    setSessionCookie(res, session);
+    res.json({ user });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export function logout(req, res) {
+  if (req.sessionToken) {
+    revokeSession(req.sessionToken);
+  }
+  res.clearCookie(SESSION_COOKIE_NAME, getSessionCookieOptions());
   res.json({ success: true });
 }
+
+export function updateProfile(req, res, next) {
+  try {
+    const user = updateUserProfile(req.user.id, { name: req.body?.name });
+    res.json({ user });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function updatePassword(req, res, next) {
+  try {
+    const { currentPassword, newPassword } = req.body ?? {};
+    const user = await updateUserPassword(req.user.id, {
+      currentPassword,
+      newPassword,
+      currentSessionToken: req.sessionToken,
+    });
+    res.json({ user });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export function deleteAccount(req, res) {
+  if (req.sessionToken) {
+    revokeSession(req.sessionToken);
+  }
+  deleteUserAccount(req.user.id);
+  res.clearCookie(SESSION_COOKIE_NAME, getSessionCookieOptions());
+  res.json({ success: true });
+}
+
+function createOAuthStartHandler(providerKey) {
+  const config = OAUTH_PROVIDERS[providerKey];
+  return (req, res) => {
+    try {
+      const state = createState();
+      const redirectTo = sanitizeRedirectPath(req.query.next);
+      const authUrl = config.getAuthUrl(state);
+
+      createOAuthState({ state, provider: providerKey, redirectTo });
+      res.redirect(authUrl);
+    } catch (error) {
+      redirectLoginError(res, error.message || `${config.label} sign-in is unavailable.`);
+    }
+  };
+}
+
+function createOAuthCallbackHandler(providerKey) {
+  const config = OAUTH_PROVIDERS[providerKey];
+  return async (req, res) => {
+    try {
+      const { code, state, error } = req.query;
+      if (error) {
+        return redirectLoginError(
+          res,
+          `${config.label} sign-in cancelled or failed (${error}).`
+        );
+      }
+
+      const pending = consumeOAuthState({
+        state: typeof state === "string" ? state : "",
+        provider: providerKey,
+      });
+
+      if (!code || !pending) {
+        return redirectLoginError(
+          res,
+          `Invalid or expired ${config.label} sign-in state. Try again.`
+        );
+      }
+
+      const profile = await config.fetchProfile(String(code));
+      const { session } = findOrCreateOAuthUser(profile);
+      setSessionCookie(res, session);
+
+      const nextPath = sanitizeRedirectPath(pending.redirect_to);
+      res.redirect(`${env.frontendUrl}${nextPath}`);
+    } catch (error) {
+      redirectLoginError(res, error.message || `${config.label} sign-in failed.`);
+    }
+  };
+}
+
+export const startGoogleAuth = createOAuthStartHandler("google");
+export const handleGoogleCallback = createOAuthCallbackHandler("google");
+export const startGithubAuth = createOAuthStartHandler("github");
+export const handleGithubCallback = createOAuthCallbackHandler("github");
