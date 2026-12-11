@@ -63,11 +63,12 @@ export async function handleXCallback(req, res, next) {
       expiresAt: Date.now() + (tokens.expires_in || 7200) * 1000,
       user: profile.data
     };
-
+    //for development mode only 
+    console.log(profile.data);
     res.redirect(
       process.env.NODE_ENV === "production"
         ? "/?connected=1"
-        : "http://localhost:5173/?connected=1"
+        : "http://localhost:3000/?connected=1"
     );
   } catch (error) {
     next(error);
