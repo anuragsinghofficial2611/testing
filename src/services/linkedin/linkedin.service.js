@@ -75,8 +75,8 @@ export async function publishLinkedInTextPost(accessToken, memberId, commentary)
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new HttpError(response.status, data.message || data.error_description || data.serviceErrorCode
-      ? JSON.stringify(data) : "LinkedIn post request failed.");
+    const message = data.message || data.error_description || data.serviceErrorCode;
+    throw new HttpError(response.status, typeof message === "string" ? message : "LinkedIn post request failed.");
   }
   return { id: response.headers.get("x-restli-id"), data };
 }
