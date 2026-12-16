@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2, Loader2, Send, Sparkles } from "lucide-react";
 import { apiFetch } from "@/lib/api";
@@ -29,7 +29,7 @@ export function LinkedInStudio() {
       .catch((err) => setError(err instanceof Error ? err.message : "Could not load LinkedIn status."));
   }, []);
 
-  const generate = async (event: React.FormEvent) => {
+  const generate = async (event: FormEvent) => {
     event.preventDefault(); setLoading(true); setError(""); setNotice("");
     try {
       const result = await apiFetch<{ drafts: Draft[] }>("/api/linkedin/ai/generate", {
