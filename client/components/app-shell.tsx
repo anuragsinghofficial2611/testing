@@ -9,7 +9,8 @@ import { PostXMark, XLogo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-provider";
 
 const NAV_ITEMS = [
-  { href: "/dashboard", label: "Studio", aliases: ["/x/post"] },
+  { href: "/dashboard", label: "X Studio", aliases: ["/x/post"] },
+  { href: "/linkedin", label: "LinkedIn Studio", aliases: [] },
   { href: "/connections", label: "Connections", aliases: ["/xoauth"] },
   { href: "/history", label: "History", aliases: [] },
   { href: "/settings", label: "Settings", aliases: [] },
