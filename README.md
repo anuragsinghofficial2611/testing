@@ -456,264 +456,32 @@ NODE_ENV=production npm start
 NODE_ENV=production npm --prefix my-app run start
 ```
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
+## Key API Endpoints
 
-## Environment Variables
+### Application Authentication (`/auth`)
 
-All variables below are read by `src/config/env.js` (backend) or `my-app/lib/api.ts` (frontend).
+- `GET /auth/providers` — Configured OAuth / AI capabilities
+- `GET /auth/session` — Current application session and connected X summary
+- `GET /auth/me` — Authenticated user profile (`401` if unauthenticated)
+- `POST /auth/register` — Register with `{ name, email, password }`
+- `POST /auth/login` — Sign in with `{ email, password }`
+- `POST /auth/logout` — Revoke session and clear HTTP-only cookie
+- `PATCH /auth/profile` — Update user display name
+- `PATCH /auth/password` — Set or update password
+- `DELETE /auth/account` — Delete account and all associated records
+- `GET /auth/google` & `GET /auth/google/callback` — Google OAuth 2.0 flow
+- `GET /auth/github` & `GET /auth/github/callback` — GitHub OAuth 2.0 flow
 
-| Variable | Scope | Required | Default | Description |
-| :--- | :--- | :---: | :--- | :--- |
-| `SESSION_SECRET` | Backend | **Yes** | — | Secret key used to HMAC-SHA256 hash session tokens stored in SQLite (32+ random chars). |
-| `X_CLIENT_ID` | Backend | **Yes** | — | X Developer App OAuth 2.0 Client ID. |
-| `X_CALLBACK_URL` | Backend | **Yes** | — | Exact OAuth 2.0 callback URL registered in the X Developer Portal. |
-| `X_CLIENT_SECRET` | Backend | No | `""` | X OAuth 2.0 Client Secret (sent via HTTP Basic auth when set; omit for public PKCE clients). |
-| `PORT` | Backend | No | `5000` | Port for the Express API server. |
-| `NODE_ENV` | Backend | No | `development` | Enables `trust proxy`, production error redaction, and HTTPS cookie defaults when `production`. |
-| `BACKEND_URL` | Backend | No | `http://localhost:<PORT>` | Public base URL of the API (used to derive default OAuth callback URLs). |
-| `FRONTEND_URL` | Backend | No | `http://localhost:3000` | Allowed frontend origin(s) for CORS (supports comma-separated list) and OAuth redirects. |
-| `DATABASE_PATH` | Backend | No | `./data/postx.db` | File path for the SQLite database (parent directory created automatically). |
-| `COOKIE_SECURE` | Backend | No | Auto (`true` in prod HTTPS) | Explicitly override the `Secure` attribute on the `postx_session` cookie. |
-| `COOKIE_SAME_SITE` | Backend | No | `lax` | `SameSite` policy for `postx_session` (`lax`, `strict`, or `none` for cross-site HTTPS). |
-| `GOOGLE_CLIENT_ID` | Backend | No | `""` | Google OAuth 2.0 Client ID. |
-| `GOOGLE_CLIENT_SECRET` | Backend | No | `""` | Google OAuth 2.0 Client Secret. |
-| `GOOGLE_CALLBACK_URL` | Backend | No | `<BACKEND_URL>/auth/google/callback` | Google OAuth redirect URI. |
-| `GITHUB_CLIENT_ID` | Backend | No | `""` | GitHub OAuth App Client ID. |
-| `GITHUB_CLIENT_SECRET` | Backend | No | `""` | GitHub OAuth App Client Secret. |
-| `GITHUB_CALLBACK_URL` | Backend | No | `<BACKEND_URL>/auth/github/callback` | GitHub OAuth redirect URI. |
-| `AI_PROVIDER` | Backend | No | `auto` | Provider selection: `auto` (prefers Gemini, falls back to OpenAI), `gemini`, or `openai`. |
-| `GEMINI_API_KEY` | Backend | No | `""` | Google Gemini API key for AI Draft Brief generation. |
-| `GEMINI_MODEL` | Backend | No | `gemini-2.5-flash` | Gemini model identifier used with `generateContent`. |
-| `OPENAI_API_KEY` | Backend | No | `""` | OpenAI API key for AI Draft Brief generation. |
-| `OPENAI_MODEL` | Backend | No | `gpt-4o-mini` | OpenAI chat completions model identifier. |
-| `NEXT_PUBLIC_API_URL` | Frontend | No | `http://localhost:5000` | Base URL of the Express API consumed by `my-app/lib/api.ts`. |
+### X Integration & AI (`/auth/x` and `/api/x`)
 
-<details>
-<summary><strong>Safe <code>.env.example</code> Template</strong></summary>
+- `GET /auth/x` — Start X OAuth 2.0 PKCE flow (requires app authentication)
+- `GET /auth/x/callback` — X OAuth callback, exchanges code and saves user-scoped tokens
+- `GET /auth/x/status` — Current user's X connection status
+- `POST /auth/x/disconnect` — Disconnect the current user's X account
+- `POST /api/x/ai/generate` — Generate 3 AI post drafts from `{ topic, tone, format, context, includeHashtags }`
+- `POST /auth/x/post` (or `POST /api/x/post`) — Publish `{ text }` to the user's connected X account
+- `GET /api/x/posts` — List the authenticated user's publishing history
 
-```env
-# Server & Origins
-PORT=5000
-NODE_ENV=development
-BACKEND_URL=http://localhost:5000
-FRONTEND_URL=http://localhost:3000
-SESSION_SECRET=replace_with_a_long_random_secret_at_least_32_chars
-DATABASE_PATH=./data/postx.db
+### Health
 
-# Optional Cookie Overrides (for cross-domain production HTTPS)
-# COOKIE_SECURE=true
-# COOKIE_SAME_SITE=lax
-
-# Application OAuth: Google
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
-GOOGLE_CALLBACK_URL=http://localhost:5000/auth/google/callback
-
-# Application OAuth: GitHub
-GITHUB_CLIENT_ID=your_github_client_id
-GITHUB_CLIENT_SECRET=your_github_client_secret
-GITHUB_CALLBACK_URL=http://localhost:5000/auth/github/callback
-
-# X (Twitter) OAuth 2.0 Publishing Integration
-X_CLIENT_ID=your_x_client_id
-X_CLIENT_SECRET=your_x_client_secret
-X_CALLBACK_URL=http://localhost:5000/auth/x/callback
-
-# AI Post Generation (configure Gemini and/or OpenAI)
-AI_PROVIDER=auto
-GEMINI_API_KEY=
-GEMINI_MODEL=gemini-2.5-flash
-OPENAI_API_KEY=
-OPENAI_MODEL=gpt-4o-mini
-```
-
-</details>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
-
-## API Documentation
-
-Authenticated endpoints require the `postx_session` `HttpOnly` cookie (`credentials: "include"`). Note that X routes are mounted under both `/auth/x` and `/api/x` in `src/server.js`.
-
-### System & Application Authentication
-
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :---: | :--- |
-| `GET` | `/health` | Public | Returns `{ ok: true, service: "postx-api" }`. |
-| `GET` | `/auth/providers` | Public | Reports which integrations (`google`, `github`, `ai`, `x`) are configured. |
-| `GET` | `/auth/session` | Optional | Returns `{ authenticated, user, xAccount }` without throwing `401`. |
-| `GET` | `/auth/me` | Required | Returns `{ user, xAccount }` or `401` if unauthenticated. |
-| `POST` | `/auth/register` | Public | Creates a user with `{ name, email, password }` and sets session cookie (`201`). |
-| `POST` | `/auth/login` | Public | Verifies `{ email, password }` and sets session cookie. |
-| `POST` | `/auth/logout` | Optional | Revokes current session in SQLite and clears `postx_session`. |
-| `PATCH` | `/auth/profile` | Required | Updates display name (`2–80` characters). |
-| `PATCH` | `/auth/password` | Required | Sets or changes password (`8–128` chars) and revokes all other active sessions. |
-| `DELETE` | `/auth/account` | Required | Deletes user account, sessions, OAuth links, X tokens, and post history. |
-| `GET` | `/auth/google` | Public | Starts Google OAuth 2.0 flow (supports `?next=/path`). |
-| `GET` | `/auth/google/callback` | Public | Handles Google callback, upserts user, sets session cookie, redirects. |
-| `GET` | `/auth/github` | Public | Starts GitHub OAuth 2.0 flow (supports `?next=/path`). |
-| `GET` | `/auth/github/callback` | Public | Handles GitHub callback (requires verified email), sets session cookie, redirects. |
-
-### X Integration, AI Drafting & Publishing
-
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :---: | :--- |
-| `GET` | `/auth/x` | Required | Generates PKCE state/challenge and returns `{ authUrl }` for X authorization. |
-| `GET` | `/auth/x/callback` | State-bound | Exchanges X auth code + PKCE verifier, fetches `/2/users/me`, stores tokens, redirects. |
-| `GET` | `/auth/x/status` | Required | Returns `{ connected, user, expiresAt }` (tokens omitted). |
-| `POST` | `/auth/x/disconnect` | Required | Deletes the authenticated user's `x_accounts` record. |
-| `POST` | `/api/x/ai/generate` | Required | Generates 3 AI post drafts from `{ topic, tone, format, context, includeHashtags }`. |
-| `POST` | `/api/x/post` *(or `/auth/x/post`)* | Required | Publishes `{ text, aiPrompt? }` to X API v2 (`/2/tweets`) and logs result (`201`). |
-| `GET` | `/api/x/posts` | Required | Lists the user's publishing history (`?limit=1..100`, default `50`). |
-
-<details>
-<summary><strong>Request &amp; Response Examples</strong></summary>
-
-#### `POST /api/x/ai/generate`
-
-**Request:**
-```json
-{
-  "topic": "Why shipping small increments beats long planning cycles",
-  "tone": "sharp",
-  "format": "insight",
-  "context": "Audience: indie engineers building SaaS",
-  "includeHashtags": false
-}
-```
-
-**Response (`200 OK`):**
-```json
-{
-  "provider": "gemini",
-  "model": "gemini-2.5-flash",
-  "drafts": [
-    {
-      "angle": "Speed of feedback",
-      "text": "Long roadmaps optimize for certainty you don't have yet. Shipping a small slice today buys real user feedback tomorrow."
-    }
-  ]
-}
-```
-
-#### `POST /api/x/post`
-
-**Request:**
-```json
-{
-  "text": "Shipped PostX v1: decoupled app auth, isolated X PKCE tokens, and a monochrome writing studio.",
-  "aiPrompt": "PostX v1 launch update"
-}
-```
-
-**Response (`201 Created`):**
-```json
-{
-  "success": true,
-  "post": {
-    "id": "1890000000000000000",
-    "text": "Shipped PostX v1: decoupled app auth, isolated X PKCE tokens, and a monochrome writing studio."
-  },
-  "record": {
-    "id": 1,
-    "x_user_id": "123456789",
-    "x_username": "yourhandle",
-    "x_post_id": "1890000000000000000",
-    "content": "Shipped PostX v1: decoupled app auth, isolated X PKCE tokens, and a monochrome writing studio.",
-    "ai_prompt": "PostX v1 launch update",
-    "status": "published",
-    "error_message": null,
-    "created_at": "2026-12-11T16:45:00.000Z"
-  }
-}
-```
-
-</details>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
-
-## Security Considerations
-
-### Implemented Protections
-- **Strict Identity Isolation**: Application sessions (`sessions`) and X publishing tokens (`x_accounts`) are stored separately; X tokens are never returned to the browser.
-- **Password & Session Cryptography**: Passwords use `bcryptjs` with 12 salt rounds; session tokens are 32-byte random `base64url` values stored only as `HMAC-SHA256(token, SESSION_SECRET)` hashes in SQLite.
-- **Hardened Cookies**: `postx_session` is `HttpOnly`, expires after 7 days, and automatically enables `Secure` when `NODE_ENV=production` with an `https://` `BACKEND_URL`.
-- **PKCE & Atomic State Consumption**: X OAuth uses `S256` PKCE (`32`-byte verifier) and `24`-byte hex `state` records with a 10-minute TTL consumed atomically in a SQLite transaction (`consumeStateTx`). The X callback also verifies `req.user.id === pending.user_id` when a session cookie is present.
-- **Session Revocation & Redirect Hygiene**: Changing a password revokes all other active sessions for that user; `sanitizeRedirectPath` blocks open redirects (`//` or non-relative URLs); CORS enforces an explicit `FRONTEND_URL` allowlist.
-
-### Production Hardening Notes
-- **Token Encryption at Rest**: X `access_token` and `refresh_token` values are currently stored directly in SQLite (`x_accounts`). Before multi-tenant production deployment, encrypt token columns at rest (e.g., AES-256-GCM with a dedicated key) and restrict filesystem permissions on `data/postx.db`.
-- **Rate Limiting**: Express rate limiting is not yet enabled on `/auth/*` or `/api/x/ai/generate`; place a reverse proxy or middleware rate limiter in front of public deployments.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
-
-## Future Improvements
-
-The following enhancements are **not yet implemented** and represent logical next milestones:
-
-- [ ] **Encrypt X OAuth tokens at rest** in `x_accounts` using authenticated encryption (AES-256-GCM).
-- [ ] **Thread composer & media uploads** for multi-post X threads and image attachments.
-- [ ] **Post scheduling queue** with background job execution and timezone-aware calendar controls.
-- [ ] **API rate limiting** on authentication and AI generation endpoints.
-- [ ] **Automated test suite** covering auth flows, PKCE state verification, weighted character counting, and publishing error paths.
-- [ ] **Multi-account X workspaces** allowing a single PostX user to link and switch between multiple X handles.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
-
-## Contributing
-
-Contributions, bug reports, and architecture improvements are welcome:
-
-1. Fork the repository and create a feature branch (`git checkout -b feat/your-feature`).
-2. Keep frontend (`my-app/`) and backend (`src/`) changes cleanly scoped and run `npm --prefix my-app run lint` and `npm run build` before opening a PR.
-3. Never commit `.env`, `src/.env`, `my-app/.env.local`, or `data/postx.db`.
-4. Open a pull request describing what changed, why, and how you tested it.
-
-## License
-
-No `LICENSE` file is currently present in this repository. All rights remain reserved by the author until an explicit open-source license (such as MIT) is added to the project root.
-
-## Author
-
-Built and maintained by **Anurag Singh** ([@anuragsinghofficial2611](https://github.com/anuragsinghofficial2611)).
-
-<br />
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/footer-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/footer-light.svg">
-  <img alt="PostX — Draft with clarity. Publish without friction." src="./docs/assets/footer-dark.svg" width="100%">
-</picture>
-
-<br />
-
-<p>
-  <a href="[https://github.com/anuragsinghofficial2611/testing](https://github.com/anuragsinghofficial2611/testing)">Repository</a> &nbsp;&middot;&nbsp;
-  <a href="[https://github.com/anuragsinghofficial2611/testing/issues](https://github.com/anuragsinghofficial2611/testing/issues)">Report an Issue</a> &nbsp;&middot;&nbsp;
-  <a href="[https://github.com/anuragsinghofficial2611/testing/pulls](https://github.com/anuragsinghofficial2611/testing/pulls)">Pull Requests</a> &nbsp;&middot;&nbsp;
-  <a href="#overview">Back to Top &uarr;</a>
-</p>
-
-</div>
+- `GET /health` — API health check
