@@ -1,15 +1,13 @@
 import { db } from "../config/db.js";
 import { env } from "../config/env.js";
-import { consumeOAuthState, createOAuthState } from "../services/x/auth.service.js";
+import { consumeOAuthState, createOAuthState } from "../services/auth.service.js";
 import { generateLinkedInDrafts } from "../services/linkedin/ai.service.js";
 import {
   exchangeLinkedInCode,
   getLinkedInAuthorizationUrl,
   getLinkedInProfile,
-  isLinkedInConfigured,
   publishLinkedInTextPost,
 } from "../services/linkedin/linkedin.service.js";
-import { HttpError } from "../utils/errors.js";
 import { createState, sanitizeRedirectPath } from "../utils/oauth.js";
 
 function redirectLinkedInError(res, path, message) {
