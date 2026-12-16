@@ -1,8 +1,8 @@
 import bcrypt from "bcryptjs";
-import { db, purgeExpiredAuthRecords } from "../../config/db.js";
-import { env } from "../../config/env.js";
-import { HttpError } from "../../utils/errors.js";
-import { createSessionToken, hashToken } from "../../utils/oauth.js";
+import { db, purgeExpiredAuthRecords } from "../config/db.js";
+import { env } from "../config/env.js";
+import { HttpError } from "../utils/errors.js";
+import { createSessionToken, hashToken } from "../utils/oauth.js";
 
 export const SESSION_COOKIE_NAME = "postx_session";
 export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
