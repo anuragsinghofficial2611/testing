@@ -2,7 +2,7 @@ import {
   SESSION_COOKIE_NAME,
   getSessionCookieOptions,
   getUserBySessionToken,
-} from "../services/x/auth.service.js";
+} from "../services/auth.service.js";
 
 export function attachUser(req, res, next) {
   const token = req.cookies?.[SESSION_COOKIE_NAME];
