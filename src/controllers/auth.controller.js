@@ -12,7 +12,7 @@ import {
   revokeSession,
   updateUserPassword,
   updateUserProfile,
-} from "../services/x/auth.service.js";
+} from "../services/auth.service.js";
 import {
   fetchGithubProfile,
   fetchGoogleProfile,
