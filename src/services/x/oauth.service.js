@@ -1,5 +1,5 @@
-import { env } from "../config/env.js";
-import { HttpError } from "../utils/errors.js";
+import { env } from "../../config/env.js";
+import { HttpError } from "../../utils/errors.js";
 
 export function isGoogleConfigured() {
   return Boolean(env.googleClientId && env.googleClientSecret);
