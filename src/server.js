@@ -6,6 +6,7 @@ import { env } from "./config/env.js";
 import { attachUser } from "./middleware/auth.middleware.js";
 import authRoutes from "./routes/auth.routes.js";
 import xRoutes from "./routes/x.routes.js";
+import linkedinRoutes from './routes/linkedin.route.js';
 
 export function createApp() {
   const app = express();
@@ -41,6 +42,7 @@ export function createApp() {
 
   app.use("/auth/x", xRoutes);
   app.use("/api/x", xRoutes);
+  app.use('/api/linkedin', linkedinRoutes);
   app.use("/auth", authRoutes);
 
   app.use((_req, res) => {

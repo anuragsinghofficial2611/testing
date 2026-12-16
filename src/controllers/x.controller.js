@@ -1,7 +1,7 @@
 import { db } from "../config/db.js";
 import { env } from "../config/env.js";
 import { generatePostDrafts } from "../services/ai.service.js";
-import { consumeOAuthState, createOAuthState } from "../services/auth.service.js";
+import { consumeOAuthState, createOAuthState } from "../services/x/auth.service.js";
 import {
   createPost,
   exchangeCode,
