@@ -8,7 +8,7 @@ import {
   getAuthorizationUrl,
   getXUser,
   refreshAccessToken,
-} from "../services/x.service.js";
+} from "../services/x/x.service.js";
 import { HttpError } from "../utils/errors.js";
 import {
   createCodeChallenge,
