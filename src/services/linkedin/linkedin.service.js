@@ -109,7 +109,10 @@ export async function uploadLinkedInImage(accessToken, memberId, image) {
 
   const uploadResponse = await fetch(uploadUrl, {
     method: "PUT",
-    headers: { "Content-Type": mimeType },
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": mimeType,
+    },
     body: bytes,
   });
   if (!uploadResponse.ok) {
