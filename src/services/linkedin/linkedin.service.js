@@ -159,10 +159,11 @@ export async function getLinkedInPosts(accessToken, memberId, start = 0, count =
 }
 
 export async function getLinkedInPostMetric(accessToken, postUrn, metric, aggregation = "TOTAL", dateRange = null) {
+  // Rest.li's entity discriminator is "ugc" for a URN of type ugcPost.
   const entityType = postUrn.startsWith("urn:li:share:")
     ? "share"
     : postUrn.startsWith("urn:li:ugcPost:")
-      ? "ugcPost"
+      ? "ugc"
       : null;
   if (!entityType) {
     throw new HttpError(400, "Enter a LinkedIn post URN (urn:li:share:... or urn:li:ugcPost:...).");
