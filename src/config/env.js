@@ -31,6 +31,7 @@ export const env = {
   linkedinClientSecret: process.env.LINKEDIN_CLIENT_SECRET || "",
   linkedinCallbackUrl: process.env.LINKEDIN_CALLBACK_URL || `${backendUrl}/auth/linkedin/callback`,
   linkedinApiVersion: process.env.LINKEDIN_API_VERSION || "202607",
+  linkedinReadScopesEnabled: process.env.LINKEDIN_READ_SCOPES_ENABLED === "true",
   googleClientId: process.env.GOOGLE_CLIENT_ID || "",
   googleClientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
   googleCallbackUrl: process.env.GOOGLE_CALLBACK_URL || `${backendUrl}/auth/google/callback`,
