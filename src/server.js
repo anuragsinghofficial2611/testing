@@ -20,7 +20,7 @@ export function createApp() {
     },
     credentials: true,
   }));
-  app.use(express.json({ limit: "256kb" }));
+  app.use(express.json({ limit: "8mb" }));
   app.use(cookieParser());
   app.use(attachUser);
 
@@ -30,6 +30,7 @@ export function createApp() {
   app.use("/auth/linkedin", linkedinRoutes);
   app.use("/api/linkedin", linkedinRoutes);
   app.use("/auth", authRoutes);
+
 
   app.use((_req, res) => res.status(404).json({ error: "Endpoint not found." }));
   app.use((error, _req, res, _next) => {

@@ -6,7 +6,12 @@ import {
   exchangeLinkedInCode,
   getLinkedInAuthorizationUrl,
   getLinkedInProfile,
+  getLinkedInPosts,
+  getLinkedInPostMetric,
+  getLinkedInMonthlyMetric,
+  getLinkedInOverviewMetric,
   publishLinkedInTextPost,
+  uploadLinkedInImage,
 } from "../services/linkedin/linkedin.service.js";
 import { createState, sanitizeRedirectPath } from "../utils/oauth.js";
 
@@ -24,7 +29,6 @@ export function startLinkedInAuth(req, res, next) {
     res.json({ authUrl: getLinkedInAuthorizationUrl(state) });
   } catch (error) { next(error); }
 }
-
 export async function handleLinkedInCallback(req, res) {
   let redirectPath = "/connections";
   try {
@@ -79,6 +83,15 @@ function getSafeAccount(userId) {
   };
 }
 
+function getLinkedInToken(userId) {
+  const account = db.prepare("SELECT * FROM linkedin_accounts WHERE user_id = ?").get(userId);
+  if (!account?.access_token) throw Object.assign(new Error("Connect your LinkedIn account first."), { status: 401 });
+  if (account.expires_at && Date.now() >= account.expires_at) {
+    throw Object.assign(new Error("LinkedIn access token expired. Reconnect your LinkedIn account."), { status: 401 });
+  }
+  return account;
+}
+
 export function getLinkedInStatus(req, res) {
   const account = getSafeAccount(req.user.id);
   res.json({ connected: Boolean(account), user: account });
@@ -98,16 +111,14 @@ export async function publishLinkedInPost(req, res, next) {
   const content = typeof req.body?.text === "string" ? req.body.text.trim() : "";
   const aiPrompt = typeof req.body?.aiPrompt === "string" ? req.body.aiPrompt.trim().slice(0, 800) : null;
   if (!content) return res.status(400).json({ error: "Post text is required." });
-  if (content.length > 3000) return res.status(400).json({ error: "LinkedIn text post must be 3,000 characters or fewer." });
+  if (content.length > 3000) return res.status(400).json({ error: "LinkedIn text must be 3,000 characters or fewer." });
 
-  const account = db.prepare("SELECT * FROM linkedin_accounts WHERE user_id = ?").get(req.user.id);
-  if (!account?.access_token) return res.status(401).json({ error: "Connect your LinkedIn account first." });
-  if (account.expires_at && Date.now() >= account.expires_at) {
-    return res.status(401).json({ error: "LinkedIn access token expired. Reconnect your LinkedIn account." });
-  }
-
+  let account;
   try {
-    const published = await publishLinkedInTextPost(account.access_token, account.linkedin_user_id, content);
+    account = getLinkedInToken(req.user.id);
+    let imageUrn = null;
+    if (req.body?.image) imageUrn = await uploadLinkedInImage(account.access_token, account.linkedin_user_id, req.body.image);
+    const published = await publishLinkedInTextPost(account.access_token, account.linkedin_user_id, content, imageUrn);
     const createdAt = new Date().toISOString();
     const result = db.prepare(`
       INSERT INTO linkedin_posts (user_id, linkedin_user_id, linkedin_post_id, content, ai_prompt, status, created_at)
@@ -117,10 +128,12 @@ export async function publishLinkedInPost(req, res, next) {
     return res.status(201).json({ success: true, post: { id: published.id }, record });
   } catch (error) {
     const createdAt = new Date().toISOString();
-    db.prepare(`
-      INSERT INTO linkedin_posts (user_id, linkedin_user_id, content, ai_prompt, status, error_message, created_at)
-      VALUES (?, ?, ?, ?, 'failed', ?, ?)
-    `).run(req.user.id, account.linkedin_user_id, content, aiPrompt, error.message || "Publishing failed.", createdAt);
+    if (account) {
+      db.prepare(`
+        INSERT INTO linkedin_posts (user_id, linkedin_user_id, content, ai_prompt, status, error_message, created_at)
+        VALUES (?, ?, ?, ?, 'failed', ?, ?)
+      `).run(req.user.id, account.linkedin_user_id, content, aiPrompt, error.message || "Publishing failed.", createdAt);
+    }
     return next(error);
   }
 }
@@ -133,4 +146,59 @@ export function listLinkedInPosts(req, res) {
     FROM linkedin_posts WHERE user_id = ? ORDER BY id DESC LIMIT ?
   `).all(req.user.id, limit);
   res.json({ posts });
+}
+
+export async function listRemoteLinkedInPosts(req, res, next) {
+  try {
+    const account = getLinkedInToken(req.user.id);
+    const start = Math.max(0, Number.parseInt(req.query.start, 10) || 0);
+    const count = Math.min(100, Math.max(1, Number.parseInt(req.query.count, 10) || 20));
+    const data = await getLinkedInPosts(account.access_token, account.linkedin_user_id, start, count);
+    res.json({ posts: data.elements || [], paging: data.paging || null });
+  } catch (error) { next(error); }
+}
+
+export async function getLinkedInPostAnalytics(req, res, next) {
+  try {
+    const account = getLinkedInToken(req.user.id);
+    const postUrn = typeof req.query.postId === "string" ? req.query.postId.trim() : "";
+    if (!postUrn) return res.status(400).json({ error: "A LinkedIn post URN is required." });
+    const metrics = ["IMPRESSION", "MEMBERS_REACHED", "REACTION", "COMMENT", "RESHARE"];
+    const results = await Promise.all(metrics.map(async (metric) => {
+      const data = await getLinkedInPostMetric(account.access_token, postUrn, metric);
+      return [metric, data.elements?.[0]?.count ?? data.count ?? 0];
+    }));
+    res.json({ postId: postUrn, metrics: Object.fromEntries(results) });
+  } catch (error) { next(error); }
+}
+
+export async function getLinkedInMonthlyAnalytics(req, res, next) {
+  try {
+    const account = getLinkedInToken(req.user.id);
+    const year = Number(req.query.year);
+    const month = Number(req.query.month);
+    if (!Number.isInteger(year) || year < 2020 || year > 2100 || !Number.isInteger(month) || month < 1 || month > 12) {
+      return res.status(400).json({ error: "Provide a valid year and month." });
+    }
+    const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    const dateRange = `(start:(year:${year},month:${month},day:1),end:(year:${month === 12 ? year + 1 : year},month:${month === 12 ? 1 : month + 1},day:1))`;
+    const metrics = ["IMPRESSION", "REACTION", "COMMENT", "RESHARE"];
+    const results = await Promise.all(metrics.map(async (metric) => {
+      const data = await getLinkedInMonthlyMetric(account.access_token, metric, dateRange);
+      return [metric, data.elements || []];
+    }));
+    res.json({ year, month, daysInMonth: lastDay, series: Object.fromEntries(results) });
+  } catch (error) { next(error); }
+}
+
+export async function getLinkedInOverviewAnalytics(req, res, next) {
+  try {
+    const account = getLinkedInToken(req.user.id);
+    const metrics = ["IMPRESSION", "MEMBERS_REACHED", "REACTION", "COMMENT", "RESHARE"];
+    const results = await Promise.all(metrics.map(async (metric) => {
+      const data = await getLinkedInOverviewMetric(account.access_token, metric);
+      return [metric, data.elements?.[0]?.count ?? data.count ?? 0];
+    }));
+    res.json({ metrics: Object.fromEntries(results) });
+  } catch (error) { next(error); }
 }

@@ -55,18 +55,65 @@ export async function getLinkedInProfile(accessToken) {
   return data;
 }
 
-export async function publishLinkedInTextPost(accessToken, memberId, commentary) {
+
+function linkedinHeaders(accessToken, extra = {}) {
+  return {
+    Authorization: `Bearer ${accessToken}`,
+    "LinkedIn-Version": env.linkedinApiVersion,
+    "X-Restli-Protocol-Version": "2.0.0",
+    ...extra,
+  };
+}
+
+async function readLinkedInResponse(response, fallback) {
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const message = data.message || data.error_description || data.serviceErrorCode;
+    if (response.status === 403) {
+      throw new HttpError(403, "LinkedIn denied this request. Your app may need Community Management API access and the relevant read permission (r_member_social or r_member_postAnalytics).");
+    }
+    throw new HttpError(response.status, typeof message === "string" ? message : fallback);
+  }
+  return data;
+}
+
+export async function uploadLinkedInImage(accessToken, memberId, image) {
+  const mimeType = typeof image?.mimeType === "string" ? image.mimeType : "";
+  const base64 = typeof image?.data === "string" ? image.data : "";
+  if (!new Set(["image/jpeg", "image/png", "image/gif"]).has(mimeType)) {
+    throw new HttpError(400, "Choose a JPG, PNG, or GIF image.");
+  }
+  if (!base64 || base64.length > 7_000_000) throw new HttpError(400, "Image is missing or exceeds the 5 MB upload limit.");
+  const bytes = Buffer.from(base64, "base64");
+  if (!bytes.length || bytes.length > 5 * 1024 * 1024) throw new HttpError(400, "Image must be 5 MB or smaller.");
+
+  const initResponse = await fetch(`${API_URL}/rest/images?action=initializeUpload`, {
+    method: "POST",
+    headers: linkedinHeaders(accessToken, { "Content-Type": "application/json" }),
+    body: JSON.stringify({ initializeUploadRequest: { owner: `urn:li:person:${memberId}` } }),
+  });
+  const init = await readLinkedInResponse(initResponse, "Could not initialize LinkedIn image upload.");
+  const uploadUrl = init.value?.uploadUrl;
+  const imageUrn = init.value?.image;
+  if (!uploadUrl || !imageUrn) throw new HttpError(502, "LinkedIn did not return an image upload URL.");
+
+  const uploadResponse = await fetch(uploadUrl, {
+    method: "PUT",
+    headers: { "Content-Type": mimeType },
+    body: bytes,
+  });
+  if (!uploadResponse.ok) throw new HttpError(uploadResponse.status, "LinkedIn image upload failed. Try another image.");
+  return imageUrn;
+}
+
+export async function publishLinkedInTextPost(accessToken, memberId, commentary, imageUrn = null) {
   const response = await fetch(`${API_URL}/rest/posts`, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      "Content-Type": "application/json",
-      "LinkedIn-Version": env.linkedinApiVersion,
-      "X-Restli-Protocol-Version": "2.0.0",
-    },
+    headers: linkedinHeaders(accessToken, { "Content-Type": "application/json" }),
     body: JSON.stringify({
       author: `urn:li:person:${memberId}`,
       commentary,
+      ...(imageUrn ? { content: { media: { title: "Post image", id: imageUrn } } } : {}),
       visibility: "PUBLIC",
       distribution: { feedDistribution: "MAIN_FEED", targetEntities: [], thirdPartyDistributionChannels: [] },
       lifecycleState: "PUBLISHED",
@@ -79,4 +126,36 @@ export async function publishLinkedInTextPost(accessToken, memberId, commentary)
     throw new HttpError(response.status, typeof message === "string" ? message : "LinkedIn post request failed.");
   }
   return { id: response.headers.get("x-restli-id"), data };
+}
+
+export async function getLinkedInPosts(accessToken, memberId, start = 0, count = 20) {
+  const params = new URLSearchParams({
+    q: "author", author: `urn:li:person:${memberId}`, viewContext: "AUTHOR",
+    start: String(start), count: String(Math.min(Math.max(count, 1), 100)), sortBy: "CREATED",
+  });
+  const response = await fetch(`${API_URL}/rest/posts?${params}`, {
+    headers: linkedinHeaders(accessToken, { "X-RestLi-Method": "FINDER" }),
+  });
+  return readLinkedInResponse(response, "Could not retrieve LinkedIn posts.");
+}
+
+export async function getLinkedInPostMetric(accessToken, postUrn, metric, aggregation = "TOTAL", dateRange = null) {
+  const entityType = postUrn.startsWith("urn:li:share:") ? "share" : postUrn.startsWith("urn:li:ugcPost:") ? "ugcPost" : null;
+  if (!entityType) throw new HttpError(400, "Enter a LinkedIn post URN (urn:li:share:... or urn:li:ugcPost:...).");
+  const params = new URLSearchParams({ q: "entity", entity: `(${entityType}:${postUrn})`, queryType: metric, aggregation });
+  if (dateRange) params.set("dateRange", dateRange);
+  const response = await fetch(`${API_URL}/rest/memberCreatorPostAnalytics?${params}`, { headers: linkedinHeaders(accessToken) });
+  return readLinkedInResponse(response, `Could not retrieve ${metric.toLowerCase()} analytics.`);
+}
+
+export async function getLinkedInMonthlyMetric(accessToken, metric, dateRange) {
+  const params = new URLSearchParams({ q: "me", queryType: metric, aggregation: "DAILY", dateRange });
+  const response = await fetch(`${API_URL}/rest/memberCreatorPostAnalytics?${params}`, { headers: linkedinHeaders(accessToken) });
+  return readLinkedInResponse(response, `Could not retrieve monthly ${metric.toLowerCase()} analytics.`);
+}
+
+export async function getLinkedInOverviewMetric(accessToken, metric) {
+  const params = new URLSearchParams({ q: "me", queryType: metric, aggregation: "TOTAL" });
+  const response = await fetch(`${API_URL}/rest/memberCreatorPostAnalytics?${params}`, { headers: linkedinHeaders(accessToken) });
+  return readLinkedInResponse(response, `Could not retrieve account ${metric.toLowerCase()} analytics.`);
 }
