@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import Link from "next/link";
 import {
   AlertCircle, BarChart3, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight,
@@ -57,6 +57,7 @@ export function LinkedInStudio() {
   const [content, setContent] = useState("");
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState("");
+  const imageInputRef = useRef<HTMLInputElement | null>(null);
   const [loading, setLoading] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [error, setError] = useState("");
@@ -175,6 +176,7 @@ export function LinkedInStudio() {
       });
       setNotice("Your post was published to LinkedIn.");
       setContent(""); setImage(null); setImagePreview("");
+      if (imageInputRef.current) imageInputRef.current.value = "";
       setTab("posts"); void loadPosts();
     } catch (err) { setError(err instanceof Error ? err.message : "Could not publish to LinkedIn."); }
     finally { setPublishing(false); }
@@ -264,9 +266,9 @@ export function LinkedInStudio() {
           <section className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5">
             <div className="flex items-center justify-between gap-3"><h2 className="font-semibold">Post editor</h2><span className="text-xs text-[var(--fg-muted)]">{accountName || "LinkedIn profile"}</span></div>
             <textarea value={content} onChange={(e) => setContent(e.target.value)} maxLength={3000} rows={10} className="w-full resize-y rounded-md border border-[var(--border)] bg-transparent p-3 text-sm leading-relaxed text-[var(--fg)]" placeholder="Choose an AI draft or write your LinkedIn post..." />
-            {imagePreview && <div className="relative inline-block"><img src={imagePreview} alt="Selected post image preview" className="max-h-56 max-w-full rounded-md border border-[var(--border)] object-contain" /><button type="button" onClick={() => { setImage(null); setImagePreview(""); }} aria-label="Remove image" className="absolute right-2 top-2 rounded-full bg-black/75 p-1.5 text-white"><CloseIcon size={14} /></button></div>}
+            {imagePreview && <div className="relative inline-block"><img src={imagePreview} alt="Selected post image preview" className="max-h-56 max-w-full rounded-md border border-[var(--border)] object-contain" /><button type="button" onClick={() => { setImage(null); setImagePreview(""); if (imageInputRef.current) imageInputRef.current.value = ""; }} aria-label="Remove image" className="absolute right-2 top-2 rounded-full bg-black/75 p-1.5 text-white"><CloseIcon size={14} /></button></div>}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[var(--border)] px-3 py-2 text-xs hover:bg-[var(--surface-subtle)]"><ImagePlus size={14} /> {image ? "Change image" : "Add image"}<input type="file" accept="image/jpeg,image/png,image/gif" className="sr-only" onChange={chooseImage} /></label>
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[var(--border)] px-3 py-2 text-xs hover:bg-[var(--surface-subtle)]"><ImagePlus size={14} /> {image ? "Change image" : "Add image"}<input ref={imageInputRef} type="file" accept="image/jpeg,image/png,image/gif" className="sr-only" onChange={chooseImage} /></label>
               <span className="font-mono text-xs text-[var(--fg-muted)]">{content.length}/3000 · JPG/PNG/GIF up to 5 MB</span>
             </div>
             <div className="flex justify-end"><button type="button" onClick={publish} disabled={!connected || publishing || !content.trim()} className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-4 py-2 text-sm text-[var(--accent-fg)] disabled:opacity-50">{publishing ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />} Publish to LinkedIn</button></div>
