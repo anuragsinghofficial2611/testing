@@ -24,7 +24,6 @@ export function startLinkedInAuth(req, res, next) {
     res.json({ authUrl: getLinkedInAuthorizationUrl(state) });
   } catch (error) { next(error); }
 }
-
 export async function handleLinkedInCallback(req, res) {
   let redirectPath = "/connections";
   try {

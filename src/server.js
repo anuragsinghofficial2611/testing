@@ -31,6 +31,7 @@ export function createApp() {
   app.use("/api/linkedin", linkedinRoutes);
   app.use("/auth", authRoutes);
 
+
   app.use((_req, res) => res.status(404).json({ error: "Endpoint not found." }));
   app.use((error, _req, res, _next) => {
     const status = Number.isInteger(error?.status) ? error.status : 500;
