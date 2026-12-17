@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, []);
 
   const initials = (user?.name || user?.email || "U")
-    .split(/\\s+/)
+    .split(/\s+/)
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() || "")
     .join("");
