@@ -23,7 +23,7 @@ type Tab = "create" | "posts" | "overview" | "monthly" | "post";
 const number = (value: unknown) => Number(value || 0).toLocaleString("en-IN");
 const metricLabels: Record<string, string> = {
   IMPRESSION: "Impressions", MEMBERS_REACHED: "Members reached", REACTION: "Reactions",
-  COMMENT: "Comments", RESHARE: "Reposts",
+  COMMENT: "Comments", RESHARE: "Reshares",
 };
 
 function MetricCard({ label, value, icon: Icon }: { label: string; value: number | undefined; icon: typeof Eye }) {
@@ -87,6 +87,11 @@ export function LinkedInStudio() {
       .then((result) => { setConnected(result.connected); setAccountName(result.user?.name || ""); })
       .catch((err) => setError(err instanceof Error ? err.message : "Could not load LinkedIn status."));
   }, []);
+
+  useEffect(() => {
+    if (!imagePreview) return;
+    return () => URL.revokeObjectURL(imagePreview);
+  }, [imagePreview]);
 
   const loadPosts = async (reset = true) => {
     setPostsLoading(true); setPostsError("");
