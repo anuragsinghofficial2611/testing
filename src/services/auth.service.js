@@ -46,6 +46,8 @@ export function sanitizeUser(userRow) {
 }
 
 export async function registerWithEmail({ email, password, name }) {
+
+  //things to improve - implement zod validation directly rather than manual verification
   const cleanEmail = normalizeEmail(email);
   const cleanName = typeof name === "string" ? name.trim() : "";
 

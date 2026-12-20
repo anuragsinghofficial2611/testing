@@ -57,6 +57,7 @@ export function getProviders(_req, res) {
     github: isGithubConfigured(),
     ai: Boolean(getConfiguredAiProvider()),
     x: Boolean(env.xClientId),
+    linkedin: Boolean(env.linkedinClientId && env.linkedinClientSecret),
   });
 }
 

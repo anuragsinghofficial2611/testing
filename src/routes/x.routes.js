@@ -10,6 +10,7 @@ import {
 } from "../controllers/x.controller.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
 
+
 const router = Router();
 
 // X Account OAuth & connection management (System B)
@@ -22,5 +23,6 @@ router.post("/disconnect", requireAuth, disconnectX);
 router.post("/ai/generate", requireAuth, generateAiDrafts);
 router.post("/post", requireAuth, publishPost);
 router.get("/posts", requireAuth, listPosts);
+
 
 export default router;

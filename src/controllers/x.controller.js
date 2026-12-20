@@ -1,5 +1,6 @@
 import { db } from "../config/db.js";
 import { env } from "../config/env.js";
+import { HttpError } from "../utils/errors.js";
 import { generatePostDrafts } from "../services/ai.service.js";
 import { consumeOAuthState, createOAuthState } from "../services/auth.service.js";
 import {
@@ -8,8 +9,7 @@ import {
   getAuthorizationUrl,
   getXUser,
   refreshAccessToken,
-} from "../services/x.service.js";
-import { HttpError } from "../utils/errors.js";
+} from "../services/x/x.service.js";
 import {
   createCodeChallenge,
   createCodeVerifier,

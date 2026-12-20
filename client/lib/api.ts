@@ -34,6 +34,7 @@ export interface ProvidersPayload {
   github: boolean;
   ai: boolean;
   x: boolean;
+  linkedin?: boolean;
 }
 
 export interface PostRecord {
