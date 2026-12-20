@@ -1,487 +1,355 @@
+<!-- PostX README | All visual assets use direct URLs or GitHub-rendered Mermaid. -->
+
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/hero-light.svg">
-  <img alt="PostX — AI Publishing Studio for X" src="./docs/assets/hero-dark.svg" width="100%">
-</picture>
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=27&duration=2800&pause=900&color=7C7C86&center=true&vCenter=true&width=760&height=72&lines=PostX+%E2%80%94+Social+Publishing+Studio;Write+better.+Publish+with+confidence.;One+workspace.+Two+platforms." alt="PostX animated headline" />
 
-<br />
-
-<a href="[https://github.com/anuragsinghofficial2611/testing](https://github.com/anuragsinghofficial2611/testing)">
-  <img src="[https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1400&color=71717A&center=true&vCenter=true&width=720&height=34&lines=Draft+with+clarity.+Publish+without+friction.;Decoupled+App+Auth+%2B+Isolated+X+OAuth+2.0+PKCE.;AI-Assisted+Briefs.+Exact+280-Char+X+Weighting.+Full+Audit+Log](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1400&color=71717A&center=true&vCenter=true&width=720&height=34&lines=Draft+with+clarity.+Publish+without+friction.;Decoupled+App+Auth+%2B+Isolated+X+OAuth+2.0+PKCE.;AI-Assisted+Briefs.+Exact+280-Char+X+Weighting.+Full+Audit+Log)." alt="PostX animated tagline" />
-</a>
-
-<br />
+<p><strong>AI-assisted social publishing for X and LinkedIn.</strong></p>
 
 <p>
-  <img src="[https://img.shields.io/badge/Next.js-16.5-09090b?style=flat-square&logo=nextdotjs&logoColor=white&labelColor=18181b](https://img.shields.io/badge/Next.js-16.5-09090b?style=flat-square&logo=nextdotjs&logoColor=white&labelColor=18181b)" alt="Next.js 16.5" />
-  <img src="[https://img.shields.io/badge/React-19.3-09090b?style=flat-square&logo=react&logoColor=white&labelColor=18181b](https://img.shields.io/badge/React-19.3-09090b?style=flat-square&logo=react&logoColor=white&labelColor=18181b)" alt="React 19.3" />
-  <img src="[https://img.shields.io/badge/Express-4.21-09090b?style=flat-square&logo=express&logoColor=white&labelColor=18181b](https://img.shields.io/badge/Express-4.21-09090b?style=flat-square&logo=express&logoColor=white&labelColor=18181b)" alt="Express 4.21" />
-  <img src="[https://img.shields.io/badge/SQLite-WAL-09090b?style=flat-square&logo=sqlite&logoColor=white&labelColor=18181b](https://img.shields.io/badge/SQLite-WAL-09090b?style=flat-square&logo=sqlite&logoColor=white&labelColor=18181b)" alt="SQLite WAL" />
-  <img src="[https://img.shields.io/badge/X_API-v2_PKCE-09090b?style=flat-square&logo=x&logoColor=white&labelColor=18181b](https://img.shields.io/badge/X_API-v2_PKCE-09090b?style=flat-square&logo=x&logoColor=white&labelColor=18181b)" alt="X API v2 PKCE" />
-  <img src="[https://img.shields.io/badge/AI-Gemini_%7C_OpenAI-09090b?style=flat-square&logo=googlegemini&logoColor=white&labelColor=18181b](https://img.shields.io/badge/AI-Gemini_%7C_OpenAI-09090b?style=flat-square&logo=googlegemini&logoColor=white&labelColor=18181b)" alt="Gemini and OpenAI" />
+  <a href="https://github.com/anuragsinghofficial2611/testing"><img src="https://img.shields.io/badge/Project-PostX-111111?style=for-the-badge&logo=github&logoColor=white" alt="PostX repository" /></a>
+  <img src="https://img.shields.io/badge/Next.js-16.5.1-111111?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16.5.1" />
+  <img src="https://img.shields.io/badge/React-19.3.1-111111?style=for-the-badge&logo=react&logoColor=white" alt="React 19.3.1" />
+  <img src="https://img.shields.io/badge/Express-4.21.2-111111?style=for-the-badge&logo=express&logoColor=white" alt="Express 4.21.2" />
+  <img src="https://img.shields.io/badge/SQLite-WAL-111111?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite WAL" />
 </p>
 
 <p>
-  <strong>
-    <a href="#overview">Overview</a> &nbsp;&middot;&nbsp;
-    <a href="#implemented-features">Features</a> &nbsp;&middot;&nbsp;
-    <a href="#product-preview">Preview</a> &nbsp;&middot;&nbsp;
-    <a href="#how-it-works">Workflow</a> &nbsp;&middot;&nbsp;
-    <a href="#system-architecture">Architecture</a> &nbsp;&middot;&nbsp;
-    <a href="#tech-stack">Stack</a> &nbsp;&middot;&nbsp;
-    <a href="#installation-and-setup">Setup</a> &nbsp;&middot;&nbsp;
-    <a href="#api-documentation">API</a> &nbsp;&middot;&nbsp;
-    <a href="#security-considerations">Security</a>
-  </strong>
+  <a href="#overview">Overview</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#tech-stack">Tech stack</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#environment-variables">Environment</a> ·
+  <a href="#api-reference">API</a>
 </p>
 
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
+---
 
 ## Overview
 
-**PostX** is a monochrome, AI-assisted publishing studio for **X (Twitter)** built with Next.js 16, Express 4, and SQLite. It combines structured AI drafting, exact X character-weighted editing, live post previewing, direct X API v2 publishing, and a per-user transmission log in a distraction-free workspace.
+**PostX** is a full-stack social publishing workspace that brings **X and LinkedIn** into one application. It separates platform-specific workflows while keeping account management, AI-assisted writing, and publishing history in a shared workspace.
 
-### The Architectural Problem It Solves
+The application is built around three principles:
 
-Many social publishing tools tightly couple application login with social media credentials or store API tokens in browser storage. PostX enforces a strict **two-system boundary**:
+- **Platform-native writing:** X and LinkedIn have separate AI drafting services and publishing flows. A LinkedIn post should not be treated like an X post.
+- **Independent connections:** Signing in to PostX is separate from connecting an X or LinkedIn account.
+- **Server-side credentials:** Social-platform access tokens stay on the backend rather than being exposed to browser JavaScript.
 
-- **System A — Application Identity (`/auth`)**: Users authenticate into PostX via Email & Password, Google OAuth 2.0, or GitHub OAuth 2.0 using `HttpOnly` session cookies backed by HMAC-SHA256 hashed tokens in SQLite.
-- **System B — X Publishing Authorization (`/auth/x` & `/api/x`)**: Once signed in, users independently link an X account via **OAuth 2.0 with PKCE (`S256`)**. X access and refresh tokens remain isolated per user on the backend and are never exposed to client-side JavaScript.
+> **Integration note:** Publishing and read/analytics capabilities depend on the permissions and API products enabled for your developer applications. LinkedIn post reading and analytics require the relevant LinkedIn API access; enabling the feature in configuration does not grant LinkedIn approval.
 
-Because both layers are decoupled, users can draft, iterate with AI, and manage their workspace even before linking an X account—or disconnect and swap their X account without affecting their PostX login.
+## Features
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
+### Shared workspace
 
-## Implemented Features
+- Email and password registration and login.
+- Google and GitHub OAuth sign-in.
+- Separate X and LinkedIn account connections.
+- Light and dark workspace experience.
+- Profile and password management.
+- Account deletion with related records removed.
+- Cookie-based application sessions.
 
-Every capability below is implemented and verified in the current codebase.
+### X publishing
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <p><code>01 · STUDIO</code></p>
-      <h3>AI Draft Brief Engine</h3>
-      <p>
-        Generates <strong>3 distinct post variations</strong> (each capped for X's 280-character limit) from a topic brief, optional context/CTA, 5 tones (<code>sharp</code>, <code>technical</code>, <code>conversational</code>, <code>announcement</code>, <code>contrarian</code>), 4 formats (<code>single</code>, <code>hook</code>, <code>insight</code>, <code>takeaway</code>), and an optional hashtag toggle. Supports <strong>Google Gemini</strong> and <strong>OpenAI</strong> via auto-selection or explicit provider config.
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <p><code>02 · EDITOR</code></p>
-      <h3>Weighted Composer &amp; Live Preview</h3>
-      <p>
-        Auto-growing editor with real-time <strong>X-weighted character counting</strong> (URLs weighted at 23 chars, 280-char ceiling, circular SVG progress ring, warning at &le;20 chars remaining), <code>Ctrl / &#8984; + Enter</code> publish shortcut, per-user <code>localStorage</code> draft autosave, and a live X card preview that formats <code>@mentions</code>, <code>#hashtags</code>, and URLs.
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <p><code>03 · IDENTITY</code></p>
-      <h3>Multi-Provider Application Auth</h3>
-      <p>
-        Register or sign in with <strong>Email &amp; Password</strong> (<code>bcryptjs</code>, 12 rounds), <strong>Google OAuth 2.0</strong>, or <strong>GitHub OAuth 2.0</strong> (verified email enforced). Accounts sharing a verified email automatically link across providers, and OAuth-only users can optionally add a password later in Settings.
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <p><code>04 · PUBLISHING</code></p>
-      <h3>Server-Isolated X PKCE &amp; Auto-Refresh</h3>
-      <p>
-        Connects to X API v2 using OAuth 2.0 PKCE (<code>S256</code>) with <code>tweet.read</code>, <code>tweet.write</code>, <code>users.read</code>, and <code>offline.access</code> scopes. Proactively refreshes access tokens within 60 seconds of expiry and retries once on HTTP <code>401</code> before returning an error.
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <p><code>05 · OBSERVABILITY</code></p>
-      <h3>Per-User Publishing Audit Trail</h3>
-      <p>
-        Every publish attempt—both <code>published</code> (with live X post ID link) and <code>failed</code> (with API error message)—is persisted in SQLite alongside the originating AI prompt. Includes status filtering (<code>all</code> / <code>published</code> / <code>failed</code>), instant search, one-click copy, and <em>Open in Studio</em> reuse.
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <p><code>06 · WORKSPACE</code></p>
-      <h3>Monochrome UI, Themes &amp; Account Controls</h3>
-      <p>
-        High-contrast editorial interface with <strong>Light, Dark, and System</strong> theme modes (zero-FOUC boot script), interactive landing page sandbox, profile name editing, password rotation (which revokes all other active sessions), and cascading account deletion.
-      </p>
-    </td>
-  </tr>
-</table>
+- Connect an X account using OAuth 2.0 Authorization Code Flow with PKCE.
+- Generate three AI-assisted post drafts using Gemini or OpenAI.
+- Choose a draft, edit it, and preview the post before publishing.
+- X-weighted character counting, including URL weighting.
+- Publish through the X API v2.
+- Track successful and failed publishing attempts in a per-user history.
+- Refresh X access tokens when a refresh token is available.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
+### LinkedIn publishing and insights
 
-## Product Preview
+- Connect a LinkedIn member account using LinkedIn OAuth.
+- Generate LinkedIn-specific drafts with professional tones and formats.
+- Publish text posts and image posts.
+- View locally recorded publishing history.
+- Fetch remote LinkedIn posts and post/overview/monthly analytics when the application has the required LinkedIn API permissions.
 
-> **Screenshots not yet added to this repository.** PostX ships with an editorial monochrome UI across four core views. Capture screenshots from a running local instance (`npm run dev`), place them in `docs/screenshots/`, and replace the placeholders below.
+**LinkedIn API access is conditional.** The application can request `r_member_social` and `r_member_postAnalytics` when `LINKEDIN_READ_SCOPES_ENABLED=true`, but these permissions are subject to LinkedIn's product access and approval. Without that access, publishing can still work with the granted posting permission, while read and analytics requests may be denied.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>1. Landing Page &amp; Interactive Sandbox (<code>/</code>)</h4>
-      <p><em>Placeholder: <code>docs/screenshots/landing.png</code></em></p>
-      <p>Split hero featuring an interactive X-weighted composer with sample presets and a 3-layer system overview.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h4>2. Publishing Studio (<code>/dashboard</code>)</h4>
-      <p><em>Placeholder: <code>docs/screenshots/studio.png</code></em></p>
-      <p>Collapsible AI Draft Brief, weighted post editor with circular character gauge, live X preview card, and recent transmissions.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>3. X Connection Manager (<code>/connections</code>)</h4>
-      <p><em>Placeholder: <code>docs/screenshots/connections.png</code></em></p>
-      <p>Displays connected <code>@handle</code>, X user ID, token expiry, automatic refresh status, requested scopes, and two-step disconnect.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h4>4. Publishing History (<code>/history</code>)</h4>
-      <p><em>Placeholder: <code>docs/screenshots/history.png</code></em></p>
-      <p>Searchable, status-filterable audit log of published and failed posts with direct X links and Studio reuse.</p>
-    </td>
-  </tr>
-</table>
+### AI drafting
 
-<details>
-<summary><strong>How to add real screenshots</strong></summary>
+- Gemini and OpenAI provider support.
+- Automatic provider selection or explicit provider configuration.
+- Separate prompt logic for X and LinkedIn.
+- Multiple draft variations with platform-appropriate tone and structure.
+- Manual editing remains available; AI keys are optional.
 
-1. Start both servers with `npm run dev` and open `http://localhost:3000`.
-2. Capture 16:10 or 16:9 PNGs (recommended `1440×900`) for `/`, `/dashboard`, `/connections`, and `/history`.
-3. Save them to `docs/screenshots/` using the filenames listed above.
-4. Replace each `Placeholder:` line with `<img src="./docs/screenshots/<file>.png" alt="..." width="100%" />`.
+## Product workflow
 
-</details>
+1. Create a PostX account or sign in using an enabled identity provider.
+2. Open the platform you want to use and connect its account.
+3. Create a draft manually or generate variations with AI.
+4. Review and edit the content in the platform-specific composer.
+5. Publish the post through the connected platform account.
+6. Review the publishing history and, where LinkedIn API access permits, post and account analytics.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
+## Architecture
 
-## How It Works
-
-The diagram below traces the complete publishing workflow—from signing into PostX to publishing a live post on X with automatic token refresh and audit logging.
+The frontend and backend are separate applications in the same repository. The frontend communicates with the Express API using credentialed requests; the backend owns authentication, OAuth exchanges, database access, and external API calls.
 
 ```mermaid
-sequenceDiagram
-    autonumber
-    actor User
-    participant Web as "Next.js Studio (my-app/)"
-    participant API as "Express API (src/)"
-    participant DB as "SQLite (WAL)"
-    participant AI as "Gemini / OpenAI API"
-    participant X as "X API v2"
-
-    User->>Web: Sign in (Email, Google, or GitHub)
-    Web->>API: POST /auth/login or OAuth callback
-    API->>DB: Store HMAC-SHA256 session hash (7d TTL)
-    API-->>Web: Set HttpOnly postx_session cookie
-
-    User->>Web: Click "Connect X Account"
-    Web->>API: GET /auth/x?next=/dashboard
-    API->>DB: Save state + PKCE code_verifier (10m TTL)
-    API-->>Web: Return X authorize URL (S256 challenge)
-    Web->>X: User authorizes scopes (tweet.write, offline.access)
-    X-->>API: GET /auth/x/callback?code=...&state=...
-    API->>DB: Consume one-time state & verify user ownership
-    API->>X: Exchange code + code_verifier for tokens
-    API->>X: GET /2/users/me (fetch profile)
-    API->>DB: Upsert user-scoped tokens in x_accounts
-    API-->>Web: Redirect /dashboard?x=connected
-
-    opt AI-Assisted Drafting
-        User->>Web: Submit topic, tone, format, context
-        Web->>API: POST /api/x/ai/generate
-        API->>AI: Request 3 JSON drafts (<= 275 chars)
-        AI-->>API: Structured drafts array
-        API-->>Web: Render selectable variations
-    end
-
-    User->>Web: Refine copy & press Ctrl/Cmd + Enter
-    Web->>API: POST /api/x/post { text, aiPrompt }
-    API->>DB: Load user x_accounts row
-    opt Token expiring within 60s or 401 retry
-        API->>X: POST /2/oauth2/token (refresh_token)
-        API->>DB: Persist refreshed access & refresh tokens
-    end
-    API->>X: POST /2/tweets { text }
-    X-->>API: { data: { id, text } }
-    API->>DB: Insert audit record in posts table
-    API-->>Web: 201 Created { post, record }
+flowchart TB
+    U[User] --> FE[Next.js frontend]
+    FE -->|Credentialed API requests| API[Express REST API]
+    API --> AUTH[Application authentication]
+    API --> X[X integration service]
+    API --> LI[LinkedIn integration service]
+    API --> AI[AI service]
+    AUTH --> DB[(SQLite)]
+    X --> DB
+    LI --> DB
+    X --> XAPI[X API v2]
+    LI --> LIAPI[LinkedIn API]
+    AI --> GEM[Gemini API]
+    AI --> OAI[OpenAI API]
+    AUTH --> GOOGLE[Google OAuth]
+    AUTH --> GITHUB[GitHub OAuth]
 ```
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
+### Authentication boundaries
 
-## System Architecture
+- **PostX session:** The backend issues an HTTP-only session cookie. Session tokens are stored as hashes in SQLite.
+- **X connection:** X uses OAuth 2.0 PKCE. X access and refresh tokens are stored server-side per PostX user.
+- **LinkedIn connection:** LinkedIn OAuth is handled by the backend; its access token is stored server-side per PostX user.
+- **OAuth state:** Short-lived state records are used to validate OAuth callbacks.
 
-PostX is organized as a single-repository full-stack application with a cleanly separated **Next.js App Router frontend** (`my-app/`) and **Express REST API** (`src/`) communicating over CORS with `credentials: "include"`.
+### Data storage
 
-```mermaid
-flowchart LR
-    subgraph Client["Frontend · Next.js 16 (my-app/)"]
-        LP["Landing Sandbox (/)"]
-        AUTHUI["Auth Screens (/login, /register)"]
-        STUDIO["Studio Composer (/dashboard, /x/post)"]
-        CONN["X Connections (/connections, /xoauth)"]
-        HIST["History Log (/history)"]
-        SET["Settings (/settings)"]
-        FETCH["apiFetch (credentials: include)"]
-    end
+SQLite runs in WAL mode with foreign-key enforcement. The schema includes application users, linked OAuth identities, sessions, OAuth state, X accounts, LinkedIn accounts, and publishing records for both platforms.
 
-    subgraph Server["Backend · Express 4 (src/)"]
-        MW["CORS + Cookie Parser + attachUser"]
-        AR["Auth Routes (/auth/*)"]
-        XR["X & AI Routes (/auth/x/*, /api/x/*)"]
-        AS["auth.service.js"]
-        OS["oauth.service.js"]
-        XS["x.service.js"]
-        AIS["ai.service.js"]
-    end
+## Tech stack
 
-    subgraph Store["Persistence · SQLite (better-sqlite3)"]
-        DB[("data/postx.db<br/>WAL Mode · FK On")]
-    end
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js 16.5.1, React 19.3.1, TypeScript |
+| UI | Tailwind CSS 4, Lucide React |
+| Backend | Node.js (ES modules), Express 4.21.2 |
+| Database | SQLite with better-sqlite3, WAL mode |
+| Application authentication | bcryptjs, HTTP-only cookies, Google OAuth, GitHub OAuth |
+| X integration | X API v2, OAuth 2.0 PKCE |
+| LinkedIn integration | LinkedIn OAuth, Posts and Images APIs |
+| AI | Google Gemini API, OpenAI API |
+| Development | concurrently, nodemon, ESLint |
 
-    subgraph External["External APIs"]
-        G["Google OAuth 2.0 / OIDC"]
-        GH["GitHub OAuth 2.0"]
-        XAPI["X API v2 (OAuth 2.0 PKCE + /2/tweets)"]
-        LLM["Gemini API / OpenAI API"]
-    end
-
-    LP & AUTHUI & STUDIO & CONN & HIST & SET --> FETCH
-    FETCH -->|"JSON + HttpOnly Cookie"| MW
-    MW --> AR & XR
-    AR --> AS & OS
-    XR --> XS & AIS & AS
-    AS & XR --> DB
-    OS --> G & GH
-    XS --> XAPI
-    AIS --> LLM
-```
-
-<details>
-<summary><strong>SQLite Database Schema (6 Tables · WAL Mode · Foreign Keys Enforced)</strong></summary>
-
-Defined in `src/config/db.js` with `PRAGMA journal_mode = WAL` and `PRAGMA foreign_keys = ON`. Deleting a user cascades across all child tables.
-
-| Table | Purpose | Key Columns & Constraints |
-| :--- | :--- | :--- |
-| `users` | Application user identities | `id`, `email` (`UNIQUE`), `name`, `avatar_url`, `password_hash`, `created_at`, `updated_at` |
-| `oauth_accounts` | Linked Google / GitHub identities | `user_id` (FK), `provider`, `provider_user_id`, `email`, `UNIQUE(provider, provider_user_id)` |
-| `sessions` | Active hashed app sessions | `user_id` (FK), `token_hash` (`UNIQUE`), `expires_at` (7-day TTL), `created_at` |
-| `oauth_states` | Short-lived CSRF & PKCE state | `state` (PK), `provider`, `code_verifier`, `user_id` (FK), `redirect_to`, `expires_at` (10-min TTL) |
-| `x_accounts` | Per-user isolated X OAuth tokens | `user_id` (`UNIQUE` FK), `x_user_id`, `x_username`, `access_token`, `refresh_token`, `expires_at` |
-| `posts` | Publishing audit log | `user_id` (FK), `x_user_id`, `x_username`, `x_post_id`, `content`, `ai_prompt`, `status`, `error_message`, `created_at` |
-
-</details>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
-
-## Tech Stack
-
-| Layer | Technologies | Notes |
-| :--- | :--- | :--- |
-| **Frontend (`my-app/`)** | Next.js `16.5.1` (App Router), React `19.3.1`, TypeScript `5`, Tailwind CSS `4.3.3` | Uses `@tailwindcss/turbopack`, `lucide-react`, and Google Fonts (`Geist`, `Geist Mono`, `Instrument Serif`) |
-| **Backend (`src/`)** | Node.js (ESM), Express `4.21.2`, `cookie-parser`, `cors`, `dotenv` | Strict origin allowlist, `256kb` JSON payload cap, centralized `HttpError` handler |
-| **Database** | SQLite via `better-sqlite3` `13.2.0` | Synchronous embedded storage in WAL mode with automatic expired-record cleanup |
-| **Auth & Security** | `bcryptjs` `3.0.3`, Node `node:crypto` (HMAC-SHA256, PKCE `S256`) | Dual-layer separation between app session cookies and server-side X tokens |
-| **External APIs** | X API v2, Google OAuth 2.0, GitHub OAuth 2.0, Gemini REST API, OpenAI API | Native `fetch` calls with zero heavy third-party SDK bloat |
-| **Dev Tooling** | `concurrently` `9.1.2`, `nodemon` `3.1.9`, ESLint `10` (`eslint-config-next`) | Single command (`npm run dev`) runs API and web dev servers together |
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
-
-## Project Structure
+## Repository structure
 
 ```text
 testing/
-├── .env.example                    # Environment template for backend & integrations
-├── package.json                    # Root Express API dependencies & monorepo scripts
-├── src/                            # Express 4 Backend (ES Modules)
-│   ├── server.js                   # App factory, CORS, middleware, route mounts, /health
+├── .env.example
+├── package.json
+├── src/
+│   ├── server.js
 │   ├── config/
-│   │   ├── db.js                   # SQLite connection, WAL pragmas, schema & cleanup
-│   │   └── env.js                  # Env loader (root .env or legacy src/.env) & validation
+│   │   ├── db.js
+│   │   └── env.js
 │   ├── controllers/
-│   │   ├── auth.controller.js      # App auth, profile, password, Google/GitHub OAuth
-│   │   └── x.controller.js         # X PKCE flow, token refresh, AI drafts, publishing, history
+│   │   ├── auth.controller.js
+│   │   ├── x.controller.js
+│   │   └── linkedin.controller.js
 │   ├── middleware/
-│   │   └── auth.middleware.js      # attachUser (cookie lookup) & requireAuth guard
+│   │   └── auth.middleware.js
 │   ├── routes/
-│   │   ├── auth.routes.js          # /auth/* route definitions
-│   │   └── x.routes.js             # Mounted at both /auth/x/* and /api/x/*
+│   │   ├── auth.routes.js
+│   │   ├── x.routes.js
+│   │   └── linkedin.route.js
 │   ├── services/
-│   │   ├── ai.service.js           # Prompt builder, Gemini & OpenAI REST clients, JSON parser
-│   │   ├── auth.service.js         # bcryptjs, HMAC sessions, transactional OAuth upsert
-│   │   ├── oauth.service.js        # Google OIDC & GitHub OAuth profile fetchers
-│   │   └── x.service.js            # X OAuth 2.0 PKCE token exchange & /2/tweets client
+│   │   ├── ai.service.js
+│   │   ├── auth.service.js
+│   │   ├── oauth.service.js
+│   │   ├── x.service.js
+│   │   └── linkedin/
+│   │       ├── ai.service.js
+│   │       └── linkedin.service.js
 │   └── utils/
-│       ├── errors.js               # HttpError class
-│       └── oauth.js                # PKCE verifier/challenge, state, token hashing, redirect guard
-└── my-app/                         # Next.js 16 Frontend (App Router + TypeScript)
+└── client/
     ├── app/
-    │   ├── page.tsx                # Landing page & interactive sandbox (/)
-    │   ├── login/page.tsx          # Email, Google & GitHub sign-in (/login)
-    │   ├── register/page.tsx       # Account registration (/register)
-    │   ├── dashboard/page.tsx      # Protected Publishing Studio (/dashboard)
-    │   ├── connections/page.tsx    # Protected X Account Connection Manager (/connections)
-    │   ├── history/page.tsx        # Protected Publishing Audit Trail (/history)
-    │   ├── settings/page.tsx       # Theme, profile, password & account deletion (/settings)
-    │   ├── x/post/page.tsx         # Legacy alias for Publishing Studio
-    │   └── xoauth/page.tsx         # Legacy alias for X Connection Manager
     ├── components/
-    │   ├── app-shell.tsx           # Sticky navigation bar, X status pill, user menu
-    │   ├── auth-provider.tsx       # Client session context & ProtectedRoute wrapper
-    │   ├── auth-screen.tsx         # Split-panel monochrome login/register UI
-    │   ├── history-view.tsx        # Filterable/searchable transmission log
-    │   ├── icons.tsx               # PostXMark, XLogo, GoogleIcon, GithubIcon SVGs
-    │   ├── landing-view.tsx        # Editorial landing page with live composer
-    │   ├── settings-view.tsx       # Theme, profile, password & danger zone forms
-    │   ├── studio-composer.tsx     # AI Draft Brief, weighted editor & live X preview
-    │   ├── theme-provider.tsx      # Light/Dark/System state & cross-tab sync
-    │   └── x-connection-panel.tsx  # X OAuth status, scopes, reconnect & disconnect
     └── lib/
-        ├── api.ts                  # Typed apiFetch wrapper (credentials: "include")
-        └── x-text.ts               # X 23-char URL weightedLength & localStorage draft sync
 ```
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/divider-light.svg">
-  <img alt="" src="./docs/assets/divider-dark.svg" width="100%">
-</picture>
-
-## Installation and Setup
+## Getting started
 
 ### Prerequisites
 
-- **Node.js 20+** (Node.js 22 recommended; required for native `fetch`, ESM, and Next.js 16)
-- **npm** (comes with Node.js)
-- An **X Developer App** with OAuth 2.0 enabled (required by `src/config/env.js` on startup)
+- Node.js 20.9 or later (Node.js 22 recommended).
+- npm.
+- Developer applications for the social and OAuth providers you intend to connect.
 
-### 1. Clone and Install Dependencies
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/anuragsinghofficial2611/testing.git
 cd testing
-
-# Install backend dependencies (root) and frontend dependencies (my-app/)
-npm install
-npm --prefix my-app install
 ```
 
-### 2. Configure Environment Variables
+### 2. Install dependencies
 
 ```bash
-# Backend environment (root .env)
-cp .env.example .env
-
-# Frontend environment (my-app/.env.local)
-echo "NEXT_PUBLIC_API_URL=http://localhost:5000" > my-app/.env.local
+npm install
+npm --prefix client install
 ```
 
-Fill in at least the three required backend variables (`SESSION_SECRET`, `X_CLIENT_ID`, `X_CALLBACK_URL`) in `.env`.
+### 3. Configure the backend
 
-<details>
-<summary><strong>Provider Setup Guides (X OAuth 2.0, Google, GitHub, AI)</strong></summary>
+Create a root `.env` file from the example:
 
-#### X (Twitter) OAuth 2.0 PKCE *(Required)*
-1. Open the [X Developer Portal](https://developer.x.com) and enable **OAuth 2.0 User Authentication** on your App.
-2. Set App permissions to **Read and write** and App type to **Web App** (or Native/Public if omitting `X_CLIENT_SECRET`).
-3. Set Callback URI to `http://localhost:5000/auth/x/callback` (must match `X_CALLBACK_URL` exactly).
-4. Ensure scopes `tweet.read`, `tweet.write`, `users.read`, and `offline.access` are permitted.
-5. Set `X_CLIENT_ID`, `X_CLIENT_SECRET`, and `X_CALLBACK_URL` in `.env`.
+```bash
+cp .env.example .env
+```
 
-#### Google OAuth 2.0 *(Optional)*
-1. Open [Google Cloud Console &rarr; Credentials](https://console.cloud.google.com/apis/credentials) and create an **OAuth client ID** (Web application).
-2. Add authorized redirect URI: `http://localhost:5000/auth/google/callback`.
-3. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_CALLBACK_URL` in `.env`.
+Set at least `SESSION_SECRET`. Add the credentials and callback URLs for the providers you want to enable. See [Environment variables](#environment-variables).
 
-#### GitHub OAuth 2.0 *(Optional)*
-1. Open [GitHub Developer Settings &rarr; OAuth Apps](https://github.com/settings/developers) and create a **New OAuth App**.
-2. Set Authorization callback URL to `http://localhost:5000/auth/github/callback`.
-3. Set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `GITHUB_CALLBACK_URL` in `.env`.
+### 4. Configure the frontend
 
-#### AI Draft Generation *(Optional)*
-Add `GEMINI_API_KEY` and/or `OPENAI_API_KEY` to `.env`. Manual drafting, live previewing, and direct X publishing continue to work without any AI keys configured.
+Create `client/.env.local`:
 
-</details>
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
 
-### 3. Run in Development
+### 5. Run the application
 
-Start both the Express API (`http://localhost:5000`) and the Next.js Studio (`http://localhost:3000`) concurrently from the repository root:
+From the repository root:
 
 ```bash
 npm run dev
 ```
 
-Or run each service independently:
+The API runs on `http://localhost:5000` and the Next.js frontend runs on `http://localhost:3000`.
+
+Run either service separately if needed:
 
 ```bash
-npm run dev:api   # Express API via nodemon on http://localhost:5000
-npm run dev:web   # Next.js dev server on http://localhost:3000
+npm run dev:api
+npm run dev:web
 ```
 
-### 4. Production Build & Start
+### 6. Build the frontend
 
 ```bash
 npm run build
-NODE_ENV=production npm start
-NODE_ENV=production npm --prefix my-app run start
 ```
 
-## Key API Endpoints
+The root `start` script starts the Express API. To serve the production frontend, run `npm --prefix client run start` after building it.
 
-### Application Authentication (`/auth`)
+## Environment variables
 
-- `GET /auth/providers` — Configured OAuth / AI capabilities
-- `GET /auth/session` — Current application session and connected X summary
-- `GET /auth/me` — Authenticated user profile (`401` if unauthenticated)
-- `POST /auth/register` — Register with `{ name, email, password }`
-- `POST /auth/login` — Sign in with `{ email, password }`
-- `POST /auth/logout` — Revoke session and clear HTTP-only cookie
-- `PATCH /auth/profile` — Update user display name
-- `PATCH /auth/password` — Set or update password
-- `DELETE /auth/account` — Delete account and all associated records
-- `GET /auth/google` & `GET /auth/google/callback` — Google OAuth 2.0 flow
-- `GET /auth/github` & `GET /auth/github/callback` — GitHub OAuth 2.0 flow
+Use `.env.example` as the source of truth for the full list.
 
-### X Integration & AI (`/auth/x` and `/api/x`)
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | Express API port (default: `5000`) |
+| `BACKEND_URL` | Public backend base URL used for callback defaults |
+| `FRONTEND_URL` | Frontend origin allowed by CORS and used for redirects |
+| `SESSION_SECRET` | Required secret used for application session hashing |
+| `DATABASE_PATH` | SQLite database file path |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional Google sign-in |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Optional GitHub sign-in |
+| `X_CLIENT_ID`, `X_CLIENT_SECRET` | X OAuth application credentials |
+| `X_CALLBACK_URL` | X OAuth callback URL |
+| `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | LinkedIn OAuth application credentials |
+| `LINKEDIN_CALLBACK_URL` | LinkedIn OAuth callback URL |
+| `LINKEDIN_API_VERSION` | LinkedIn REST API version header |
+| `LINKEDIN_READ_SCOPES_ENABLED` | Requests LinkedIn read and analytics scopes when set to `true`; approval is still required |
+| `AI_PROVIDER` | `auto`, `gemini`, or `openai` |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Gemini configuration |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI configuration |
 
-- `GET /auth/x` — Start X OAuth 2.0 PKCE flow (requires app authentication)
-- `GET /auth/x/callback` — X OAuth callback, exchanges code and saves user-scoped tokens
-- `GET /auth/x/status` — Current user's X connection status
-- `POST /auth/x/disconnect` — Disconnect the current user's X account
-- `POST /api/x/ai/generate` — Generate 3 AI post drafts from `{ topic, tone, format, context, includeHashtags }`
-- `POST /auth/x/post` (or `POST /api/x/post`) — Publish `{ text }` to the user's connected X account
-- `GET /api/x/posts` — List the authenticated user's publishing history
+### OAuth callback URLs
 
-### Health
+Configure the same callback URLs in each provider's developer console and in `.env`:
 
-- `GET /health` — API health check
+- Google: `http://localhost:5000/auth/google/callback`
+- GitHub: `http://localhost:5000/auth/github/callback`
+- X: `http://localhost:5000/auth/x/callback`
+- LinkedIn: `http://localhost:5000/auth/linkedin/callback`
+
+For production, replace localhost with the deployed backend URL and use HTTPS.
+
+## API reference
+
+All endpoints are served by the Express API. Authenticated routes require the PostX session cookie.
+
+### Application authentication
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/auth/providers` | Check configured providers |
+| GET | `/auth/session` | Get current session state |
+| GET | `/auth/me` | Get authenticated user |
+| POST | `/auth/register` | Register with email and password |
+| POST | `/auth/login` | Sign in with email and password |
+| POST | `/auth/logout` | End current session |
+| PATCH | `/auth/profile` | Update profile |
+| PATCH | `/auth/password` | Update password |
+| DELETE | `/auth/account` | Delete account |
+| GET | `/auth/google`, `/auth/github` | Start provider sign-in |
+| GET | `/auth/google/callback`, `/auth/github/callback` | OAuth callbacks |
+
+### X
+
+The X router is mounted under both `/auth/x` and `/api/x`.
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/auth/x/` | Start X account connection |
+| GET | `/auth/x/callback` | X OAuth callback |
+| GET | `/auth/x/status` | Connection status |
+| POST | `/auth/x/disconnect` | Disconnect X |
+| POST | `/api/x/ai/generate` | Generate X drafts |
+| POST | `/api/x/post` | Publish an X post |
+| GET | `/api/x/posts` | List local publishing history |
+
+### LinkedIn
+
+The LinkedIn router is mounted under both `/auth/linkedin` and `/api/linkedin`.
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/auth/linkedin/` | Start LinkedIn account connection |
+| GET | `/auth/linkedin/callback` | LinkedIn OAuth callback |
+| GET | `/auth/linkedin/status` | Connection status |
+| POST | `/auth/linkedin/disconnect` | Disconnect LinkedIn |
+| POST | `/api/linkedin/ai/generate` | Generate LinkedIn drafts |
+| POST | `/api/linkedin/post` | Publish a LinkedIn post |
+| GET | `/api/linkedin/posts` | List local publishing history |
+| GET | `/api/linkedin/posts/remote` | Fetch remote LinkedIn posts (permission-dependent) |
+| GET | `/api/linkedin/analytics/post` | Fetch post analytics (permission-dependent) |
+| GET | `/api/linkedin/analytics/overview` | Fetch overview analytics (permission-dependent) |
+| GET | `/api/linkedin/analytics/monthly` | Fetch monthly analytics (permission-dependent) |
+
+## Security notes
+
+- Keep `.env` and `client/.env.local` out of version control.
+- Never expose social-platform client secrets or access tokens in frontend code.
+- Use HTTPS and secure cookie settings in production.
+- Restrict `FRONTEND_URL` to trusted frontend origins.
+- Grant only the LinkedIn permissions your application has been approved to use.
+- Treat API analytics as unavailable until LinkedIn grants the required product access and scopes.
+
+## Current limitations
+
+- LinkedIn read and analytics endpoints depend on LinkedIn's approval and the permissions granted to the app and member.
+- X API usage and publishing availability depend on the access tier, rate limits, and billing/credit conditions of the X developer project.
+- AI draft generation requires a configured Gemini or OpenAI API key.
+
+## Contributing
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Keep X and LinkedIn platform-specific logic isolated.
+4. Test the affected frontend and API flows.
+5. Open a pull request with a concise summary and verification notes.
+
+---
+
+<div align="center">
+  <p><strong>PostX</strong> · One workspace for thoughtful social publishing.</p>
+  <a href="https://github.com/anuragsinghofficial2611/testing">View repository</a>
+</div>
